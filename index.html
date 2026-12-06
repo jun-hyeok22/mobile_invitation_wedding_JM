@@ -12,16 +12,15 @@
     
     <style>
         :root {
-            --main-color: #2c2723;
+            --main-color: #2b2622;
             --bg-color: #faf6ef;
             --card-bg: #fdfbf7;
             --gold: #ad8a56;
-            --gold-soft: #d9c7ab;
-            --gold-light: #e6dac7;
+            --gold-light: #e5d8c5;
             --point-gray: #f2ece1;
             --text-gray: #665e56;
             --route-blue: #3b6ea5;
-            --route-green: #3f7d58;
+            --route-green: #3d7d56;
             --route-car: #9c6b3b;
         }
         
@@ -29,7 +28,7 @@
         
         body {
             font-family: 'Gowun Batang', 'Pretendard', serif;
-            background-color: #e5dfd4;
+            background-color: #e4ded3;
             margin: 0;
             padding: 0;
             color: var(--main-color);
@@ -42,13 +41,13 @@
             max-width: 480px;
             margin: 0 auto;
             background-color: var(--bg-color);
-            box-shadow: 0 14px 48px rgba(44, 39, 35, 0.11);
+            box-shadow: 0 14px 48px rgba(43, 38, 34, 0.11);
             overflow: hidden;
             position: relative;
         }
 
         /* =========================================================
-           🎀 1. 럭셔리 리본 풀림 & 양문형 카드 오픈 인트로
+           🎀 1. 영상 동일 시퀀스: 실크 리본 풀림 & 양문형 봉투 인트로
            ========================================================= */
         .intro-stage {
             position: fixed;
@@ -60,17 +59,12 @@
             height: 100vh;
             height: 100dvh;
             z-index: 3000;
-            background-color: #f3eee5;
-            background-image: 
-                radial-gradient(rgba(173, 138, 86, 0.055) 1px, transparent 0),
-                linear-gradient(180deg, #f7f3eb 0%, #ede6da 100%);
-            background-size: 14px 14px, 100% 100%;
+            background-color: #f6f2eb;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            perspective: 1800px;
-            transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             user-select: none;
         }
@@ -80,109 +74,91 @@
             pointer-events: none;
         }
 
-        /* 안쪽 편지지 ('초 대 합 니 다') */
+        /* 안쪽 편지지 (따뜻한 코튼 아이보리 + 중앙 여백) */
         .inner-letter-sheet {
-            position: relative;
+            position: absolute;
+            inset: 0;
             z-index: 1;
+            background-color: #f8f4ed;
+            background-image: radial-gradient(rgba(173, 138, 86, 0.045) 1px, transparent 0);
+            background-size: 14px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 안쪽 편지지 상하단 미세 음영 프레임 */
+        .inner-letter-card {
             width: 78%;
-            height: 80%;
-            background-color: #fcf9f3;
-            background-image: radial-gradient(rgba(173, 138, 86, 0.04) 1px, transparent 0);
-            background-size: 12px 12px;
-            border: 1px solid rgba(173, 138, 86, 0.24);
-            box-shadow: 
-                inset 0 0 36px rgba(235, 226, 211, 0.65),
-                0 12px 32px rgba(44, 39, 35, 0.06);
+            height: 82%;
+            background: linear-gradient(180deg, #fbf9f4 0%, #f7f3eb 100%);
+            box-shadow: 0 8px 34px rgba(43, 38, 34, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 세로형 '초 대 합 니 다' (한 글자씩 순차 등장) */
+        .vertical-invite-chars {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: scale(0.96);
-            transition: opacity 1.05s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .inner-letter-sheet::before {
-            content: '';
-            position: absolute;
-            inset: 11px;
-            border: 1px solid rgba(173, 138, 86, 0.16);
-            pointer-events: none;
-        }
-
-        .inner-letter-sheet.revealed {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .invite-hairline {
-            width: 1px;
-            height: 34px;
-            background: linear-gradient(to bottom, transparent, var(--gold));
-            margin: 0 auto 24px;
-            opacity: 0.65;
-        }
-
-        .invite-hairline.bottom {
-            background: linear-gradient(to top, transparent, var(--gold));
-            margin: 24px auto 0;
-        }
-
-        .vertical-calligraphy {
+            gap: 14px;
             font-family: 'Gowun Batang', serif;
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 400;
-            color: #36302b;
-            line-height: 2.35;
-            letter-spacing: 0.14em;
-            margin: 0;
+            color: #3d3731;
+            line-height: 1;
+        }
+        .vertical-invite-chars span {
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .vertical-invite-chars span.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* 양문형 카드 도어 (좌 / 우) */
-        .card-door {
+        /* 양문형 봉투 날개 (중앙에서 부드럽게 벌어지며 안쪽 그림자 노출) */
+        .envelope-door {
             position: absolute;
             top: 0;
             width: 50%;
             height: 100%;
             z-index: 2;
-            background-color: #f5f0e7;
-            background-image: 
-                radial-gradient(rgba(173, 138, 86, 0.05) 1px, transparent 0),
-                linear-gradient(90deg, rgba(255,255,255,0.45) 0%, rgba(245,240,231,0.92) 70%, rgba(228,219,205,0.6) 100%);
-            background-size: 12px 12px, 100% 100%;
-            transition: transform 1.55s cubic-bezier(0.32, 0.02, 0.18, 1), opacity 1.35s ease;
-            backface-visibility: hidden;
+            background-color: #f4f0e8;
+            background-image: radial-gradient(rgba(150, 130, 100, 0.04) 1px, transparent 0);
+            background-size: 12px 12px;
             will-change: transform;
         }
-
-        .card-door.left {
+        .envelope-door.left {
             left: 0;
-            transform-origin: left center;
-            border-right: 1px solid rgba(44, 39, 35, 0.11);
-            box-shadow: 6px 0 24px rgba(44, 39, 35, 0.07);
+            border-right: 1px solid rgba(43, 38, 34, 0.09);
+            box-shadow: 8px 0 26px rgba(43, 38, 34, 0.07);
         }
-
-        .card-door.right {
+        .envelope-door.right {
             right: 0;
-            transform-origin: right center;
-            border-left: 1px solid rgba(44, 39, 35, 0.11);
-            background-image: 
-                radial-gradient(rgba(173, 138, 86, 0.05) 1px, transparent 0),
-                linear-gradient(270deg, rgba(255,255,255,0.45) 0%, rgba(245,240,231,0.92) 70%, rgba(228,219,205,0.6) 100%);
-            box-shadow: -6px 0 24px rgba(44, 39, 35, 0.07);
+            border-left: 1px solid rgba(43, 38, 34, 0.09);
+            box-shadow: -8px 0 26px rgba(43, 38, 34, 0.07);
         }
 
-        .intro-stage.doors-open .card-door.left {
-            transform: rotateY(-116deg);
-            opacity: 0.12;
+        /* 문이 벌어질 때 중앙에 은은하게 비치는 샴페인 톤 깊이감 */
+        .door-seam-glow {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 34px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, rgba(196, 174, 140, 0.22) 0%, rgba(196, 174, 140, 0) 50%, rgba(196, 174, 140, 0.22) 100%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
         }
 
-        .intro-stage.doors-open .card-door.right {
-            transform: rotateY(116deg);
-            opacity: 0.12;
-        }
-
-        /* 전체 화면을 감싸는 실크 끈 & 매듭 SVG 레이어 */
+        /* 전체 화면 실크 끈 SVG 레이어 */
         .ribbon-svg-layer {
             position: absolute;
             inset: 0;
@@ -192,66 +168,18 @@
             pointer-events: none;
         }
 
-        /* 리본 고리 & 매듭 풀림 애니메이션 */
-        .bow-loop {
-            stroke-dasharray: 260;
-            stroke-dashoffset: 0;
-            transition: stroke-dashoffset 0.85s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease 0.45s;
-        }
-        .intro-stage.untie-bow .bow-loop {
-            stroke-dashoffset: 260;
-            opacity: 0;
-        }
-
-        .bow-knot {
-            transition: transform 0.65s ease, opacity 0.55s ease 0.25s;
-            transform-origin: 240px 420px;
-        }
-        .intro-stage.untie-bow .bow-knot {
-            transform: scale(0.6);
-            opacity: 0;
-        }
-
-        /* 가로 끈 좌우 분리 모션 */
-        .h-cord-left {
-            transition: transform 0.85s cubic-bezier(0.35, 0, 0.2, 1), opacity 0.65s ease 0.2s;
-        }
-        .h-cord-right {
-            transition: transform 0.85s cubic-bezier(0.35, 0, 0.2, 1), opacity 0.65s ease 0.2s;
-        }
-        .intro-stage.untie-bow .h-cord-left {
-            transform: translateX(-140px);
-            opacity: 0;
-        }
-        .intro-stage.untie-bow .h-cord-right {
-            transform: translateX(140px);
-            opacity: 0;
-        }
-
-        /* 세로 끈 + 늘어지는 끝단이 문이 열릴 때 좌우로 우아하게 걷히는 모션 */
-        .peel-cord-left, .peel-cord-right {
-            transition: opacity 0.8s ease 0.85s;
-        }
-        .intro-stage.doors-open .peel-cord-left,
-        .intro-stage.doors-open .peel-cord-right {
-            opacity: 0;
-        }
-
         .intro-hint {
             position: absolute;
-            bottom: 30px;
+            bottom: 28px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 5;
             font-family: 'Pretendard', sans-serif;
             font-size: 11px;
-            color: #968c7f;
-            letter-spacing: 0.08em;
-            opacity: 0.85;
-            transition: opacity 0.5s ease;
-        }
-        .intro-stage.doors-open .intro-hint {
-            opacity: 0;
+            color: #9c9285;
+            letter-spacing: 0.07em;
+            opacity: 0.8;
+            transition: opacity 0.45s ease;
         }
 
         /* =========================================================
@@ -264,7 +192,7 @@
         
         .fade-up {
             opacity: 0;
-            transform: translateY(26px);
+            transform: translateY(24px);
             transition: opacity 1s ease-out, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .fade-up.visible {
@@ -322,7 +250,7 @@
             justify-content: center;
             cursor: pointer;
             font-size: 14px;
-            box-shadow: 0 4px 12px rgba(44, 39, 35, 0.08);
+            box-shadow: 0 4px 12px rgba(43, 38, 34, 0.08);
             transition: transform 0.25s, background-color 0.25s;
         }
         .float-btn:hover { transform: scale(1.06); }
@@ -349,7 +277,7 @@
             font-size: 12px;
             font-weight: 500;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(44, 39, 35, 0.09);
+            box-shadow: 0 4px 14px rgba(43, 38, 34, 0.09);
             display: flex;
             align-items: center;
             gap: 5px;
@@ -380,7 +308,7 @@
             object-fit: cover;
             display: block;
             transform: scale(1.03);
-            transition: transform 5s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 4.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .hero.hero-active .main-img {
             transform: scale(1);
@@ -397,7 +325,6 @@
             font-size: 13px;
             background: linear-gradient(180deg, #f3ede2 0%, #faf6ef 100%);
         }
-        /* 사진 하단만 한지색(#faf6ef)으로 투명하게 연결 (검정 그라데이션 없음) */
         .hero-ivory-fade {
             position: absolute;
             left: 0;
@@ -407,14 +334,14 @@
             background: linear-gradient(
                 to bottom,
                 rgba(250, 246, 239, 0) 0%,
-                rgba(250, 246, 239, 0.68) 55%,
+                rgba(250, 246, 239, 0.72) 56%,
                 rgba(250, 246, 239, 1) 100%
             );
             pointer-events: none;
         }
         .hero-top-date {
             position: absolute;
-            top: 30px;
+            top: 28px;
             left: 50%;
             transform: translateX(-50%);
             font-family: 'Cormorant Garamond', serif;
@@ -422,7 +349,7 @@
             font-weight: 600;
             letter-spacing: 0.34em;
             color: var(--main-color);
-            background: rgba(250, 246, 239, 0.72);
+            background: rgba(250, 246, 239, 0.75);
             backdrop-filter: blur(6px);
             padding: 5px 18px;
             border-radius: 999px;
@@ -431,11 +358,10 @@
         }
         .hero-bottom-info {
             position: relative;
-            margin-top: -38px;
+            margin-top: -36px;
             padding: 0 24px 56px;
             z-index: 2;
             text-align: center;
-            background-color: transparent;
         }
         .hero-couple-names {
             font-family: 'Gowun Batang', serif;
@@ -446,17 +372,19 @@
             margin: 0 0 14px;
             opacity: 0;
             transform: translateY(14px);
-            transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .hero.hero-active .hero-couple-names {
             opacity: 1;
             transform: translateY(0);
         }
-        .hero-couple-names span.heart {
+        .hero-couple-names span.amp {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
             color: var(--gold);
-            font-size: 15px;
+            font-size: 20px;
+            font-weight: 400;
             margin: 0 6px;
-            vertical-align: middle;
         }
         .hero-meta {
             font-family: 'Gowun Batang', serif;
@@ -466,7 +394,7 @@
             line-height: 1.85;
             opacity: 0;
             transform: translateY(14px);
-            transition: opacity 0.95s ease 0.38s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s;
+            transition: opacity 0.9s ease 0.38s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.38s;
         }
         .hero.hero-active .hero-meta {
             opacity: 1;
@@ -483,14 +411,14 @@
         }
 
         /* =========================================================
-           3. 모시는 글 (인사말 + 서브 화보)
+           3. 모시는 글
            ========================================================= */
         .greeting-photo-card {
             width: 82%;
             margin: 0 auto 44px;
             border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(44, 39, 35, 0.07);
+            box-shadow: 0 8px 24px rgba(43, 38, 34, 0.07);
             background: var(--point-gray);
         }
         .greeting-photo-card img {
@@ -542,7 +470,7 @@
             background: var(--card-bg);
             border: 1px solid rgba(173, 138, 86, 0.25);
             border-radius: 8px;
-            box-shadow: 0 6px 20px rgba(44, 39, 35, 0.04);
+            box-shadow: 0 6px 20px rgba(43, 38, 34, 0.04);
             max-width: 320px;
         }
         .calendar-month {
@@ -588,7 +516,7 @@
         .btn-group {
             display: flex;
             gap: 8px;
-            margin-top: 18px;
+            margin-top: 16px;
             justify-content: center;
         }
         .calendar-btn-group {
@@ -602,7 +530,7 @@
         }
         .action-btn {
             flex: 1;
-            padding: 12px 0;
+            padding: 11px 0;
             border: 1px solid var(--gold);
             background-color: var(--card-bg);
             color: var(--gold);
@@ -630,7 +558,7 @@
             margin: 0 auto;
             overflow: hidden;
             border-radius: 6px;
-            box-shadow: 0 10px 28px rgba(44, 39, 35, 0.08);
+            box-shadow: 0 10px 28px rgba(43, 38, 34, 0.08);
             background-color: var(--point-gray);
         }
         .gallery-track {
@@ -716,7 +644,7 @@
         .lightbox-next { right: 12px; }
 
         /* =========================================================
-           6. 인터랙티브 캠퍼스 약도 & 상세 교통·주차 안내
+           6. 실제 지형 기반 약도 & 핵심 교통·주차 안내
            ========================================================= */
         .route-filter-tabs {
             display: grid;
@@ -747,41 +675,39 @@
         .map-box {
             width: 100%;
             background-color: var(--card-bg);
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             border: 1px solid var(--gold-light);
             border-radius: 10px;
             padding: 8px;
             box-sizing: border-box;
-            box-shadow: 0 6px 20px rgba(44, 39, 35, 0.04);
+            box-shadow: 0 6px 20px rgba(43, 38, 34, 0.04);
         }
         .map-text {
-            text-shadow: 1.5px 1.5px 0 #fdfbf7, -1.5px 1.5px 0 #fdfbf7, 1.5px -1.5px 0 #fdfbf7, -1.5px -1.5px 0 #fdfbf7;
+            text-shadow: 1.5px 1.5px 0 #fcfaf5, -1.5px 1.5px 0 #fcfaf5, 1.5px -1.5px 0 #fcfaf5, -1.5px -1.5px 0 #fcfaf5;
         }
-
-        /* SVG 경로 하이라이트 상태 */
         .svg-route-group {
             transition: opacity 0.35s ease;
         }
         .map-box.filter-snu .svg-route-group:not(.route-snu),
         .map-box.filter-nakseong .svg-route-group:not(.route-nakseong),
         .map-box.filter-car .svg-route-group:not(.route-car) {
-            opacity: 0.16;
+            opacity: 0.14;
         }
 
         .venue-header-card {
             background: var(--card-bg);
             border: 1px solid var(--gold-light);
             border-radius: 8px;
-            padding: 20px 16px;
-            margin-bottom: 18px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
             font-family: 'Pretendard', sans-serif;
         }
         .venue-header-card .location-title {
             font-family: 'Gowun Batang', serif;
             color: var(--main-color);
             display: block;
-            font-size: 18px;
-            margin-bottom: 6px;
+            font-size: 17.5px;
+            margin-bottom: 5px;
             font-weight: 700;
         }
         .venue-address-row {
@@ -790,90 +716,78 @@
             justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
-            font-size: 13.5px;
+            font-size: 13px;
             color: var(--text-gray);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .copy-addr-chip {
             background: var(--point-gray);
             border: 1px solid var(--gold-light);
             color: var(--main-color);
-            font-size: 11.5px;
-            padding: 3px 9px;
+            font-size: 11px;
+            padding: 2px 8px;
             border-radius: 4px;
             cursor: pointer;
             font-family: inherit;
         }
 
-        /* 친절한 교통·주차 안내 카드 리스트 */
-        .guide-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            text-align: left;
-            font-family: 'Pretendard', sans-serif;
-        }
-        .guide-card {
+        /* 핵심만 간결하게 정리한 교통·주차 안내 */
+        .transit-summary {
             background: var(--card-bg);
             border: 1px solid var(--gold-light);
             border-radius: 8px;
-            padding: 18px 18px;
+            padding: 6px 18px;
+            text-align: left;
+            font-family: 'Pretendard', sans-serif;
         }
-        .guide-card-head {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #f0e9de;
+        .transit-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #efe8dc;
         }
-        .guide-badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 4px;
-            color: white;
+        .transit-item:last-child {
+            border-bottom: none;
         }
-        .guide-badge.subway { background-color: #3d8e52; }
-        .guide-badge.car { background-color: var(--route-car); }
-        .guide-card-title {
-            font-size: 15px;
+        .transit-head {
+            font-size: 14px;
             font-weight: 700;
             color: var(--main-color);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-        .guide-step-list {
+        .transit-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .transit-body {
             margin: 0;
-            padding-left: 16px;
             font-size: 13.5px;
             color: var(--text-gray);
             line-height: 1.75;
         }
-        .guide-step-list li {
-            margin-bottom: 4px;
+        .transit-body b {
+            color: var(--main-color);
+            font-weight: 600;
         }
-        .guide-step-list li:last-child {
-            margin-bottom: 0;
-        }
-        .bus-pill {
+        .bus-tag {
             display: inline-block;
-            padding: 1px 7px;
-            border-radius: 4px;
+            padding: 0 6px;
+            border-radius: 3px;
             font-size: 12px;
             font-weight: 700;
             color: white;
-            vertical-align: baseline;
-        }
-        .bus-pill.blue { background-color: var(--route-blue); }
-        .bus-pill.green { background-color: var(--route-green); }
-        .guide-tip-box {
-            margin-top: 10px;
-            padding: 9px 11px;
-            background-color: #f6f0e6;
-            border-left: 2.5px solid var(--gold);
-            border-radius: 0 4px 4px 0;
-            font-size: 12.5px;
-            color: #574e45;
             line-height: 1.6;
+        }
+        .bus-tag.blue { background-color: var(--route-blue); }
+        .bus-tag.green { background-color: var(--route-green); }
+        .transit-note {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            color: #8b7e6d;
         }
 
         /* =========================================================
@@ -887,7 +801,7 @@
             border-radius: 8px;
             margin-bottom: 18px;
             font-family: 'Pretendard', sans-serif;
-            box-shadow: 0 6px 20px rgba(44, 39, 35, 0.03);
+            box-shadow: 0 6px 20px rgba(43, 38, 34, 0.03);
         }
         .rsvp-label {
             font-size: 13.5px;
@@ -999,53 +913,59 @@
 <body>
 
 <!-- =========================================================
-     🎀 1. 럭셔리 리본 풀림 & 양문형 카드 오픈 인트로
+     🎀 1. 영상 동일 시퀀스: 실크 리본 풀림 & 양문형 봉투 인트로
      ========================================================= -->
 <div class="intro-stage" id="introStage" onclick="skipIntro()">
     <!-- 안쪽 편지지 ('초 대 합 니 다') -->
-    <div class="inner-letter-sheet" id="innerLetter">
-        <div class="invite-hairline"></div>
-        <p class="vertical-calligraphy">
-            초<br>대<br>합<br>니<br>다
-        </p>
-        <div class="invite-hairline bottom"></div>
+    <div class="inner-letter-sheet">
+        <div class="inner-letter-card">
+            <div class="vertical-invite-chars" id="inviteChars">
+                <span>초</span>
+                <span>대</span>
+                <span>합</span>
+                <span>니</span>
+                <span>다</span>
+            </div>
+        </div>
     </div>
 
-    <!-- 좌측 / 우측 카드 도어 -->
-    <div class="card-door left"></div>
-    <div class="card-door right"></div>
+    <!-- 문이 열릴 때 중앙의 따뜻한 그림자 -->
+    <div class="door-seam-glow" id="doorSeamGlow"></div>
 
-    <!-- 실크 끈 & 매듭 리본 SVG 오버레이 -->
+    <!-- 좌측 / 우측 종이 봉투 날개 -->
+    <div class="envelope-door left" id="doorLeft"></div>
+    <div class="envelope-door right" id="doorRight"></div>
+
+    <!-- 실크 끈 & 리본 매듭 물리 애니메이션 SVG -->
     <svg class="ribbon-svg-layer" viewBox="0 0 480 840" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <filter id="silkShadow" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#1c1815" flood-opacity="0.22"/>
+            <filter id="cordSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#1a1613" flood-opacity="0.22"/>
             </filter>
         </defs>
 
-        <g filter="url(#silkShadow)">
-            <!-- 가로 실크 끈 (중앙 매듭에서 좌/우 끝까지) -->
-            <line class="h-cord-left" x1="0" y1="420" x2="240" y2="420" stroke="#231f1c" stroke-width="1.8"/>
-            <line class="h-cord-right" x1="240" y1="420" x2="480" y2="420" stroke="#231f1c" stroke-width="1.8"/>
+        <g filter="url(#cordSoftShadow)">
+            <!-- 좌/우 메인 실크 끈 (가로 묶임 -> 풀리면서 우아한 )( 곡선으로 흘러내림) -->
+            <path id="cordLeft" d="M 0 420 L 239 420 L 239 420" stroke="#1e1b18" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="cordRight" d="M 480 420 L 241 420 L 241 420" stroke="#1e1b18" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- 세로 실크 끈 + 아래로 늘어지는 끝단 (문 열릴 때 좌우 S곡선으로 함께 걷힘) -->
-            <path id="peelCordLeft" class="peel-cord-left" d="M 239.2 0 L 239.2 420 C 226 485, 198 560, 168 625" stroke="#231f1c" stroke-width="1.8" stroke-linecap="round"/>
-            <path id="peelCordRight" class="peel-cord-right" d="M 240.8 0 L 240.8 420 C 254 485, 282 560, 312 625" stroke="#231f1c" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- 아래로 길게 늘어지는 두 가닥의 실크 꼬리 -->
+            <path id="tailLeft" d="M 239 421 C 234 540, 218 680, 198 840" stroke="#1e1b18" stroke-width="1.95" stroke-linecap="round"/>
+            <path id="tailRight" d="M 241 421 C 246 540, 262 680, 282 840" stroke="#1e1b18" stroke-width="1.95" stroke-linecap="round"/>
 
-            <!-- 왼쪽 리본 고리 (매듭이 풀릴 때 path가 당겨지며 사라짐) -->
-            <path class="bow-loop" d="M 239 419 C 204 364, 126 362, 130 404 C 134 442, 204 428, 239 419" stroke="#231f1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- 오른쪽 리본 고리 -->
-            <path class="bow-loop" d="M 241 419 C 276 364, 354 362, 350 404 C 346 442, 276 428, 241 419" stroke="#231f1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 좌/우 리본 고리 (당겨지며 매듭 안으로 빨려들어감) -->
+            <path id="loopLeft" d="M 239 420 C 216 382, 162 384, 166 410 C 170 434, 216 426, 239 420" stroke="#1e1b18" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="loopRight" d="M 241 420 C 264 382, 318 384, 314 410 C 310 434, 264 426, 241 420" stroke="#1e1b18" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- 중앙 실크 매듭 -->
-            <g class="bow-knot">
-                <ellipse cx="240" cy="419.5" rx="5.2" ry="4" fill="#211d1a"/>
-                <path d="M 236.5 418.2 C 239 417.3, 241 417.3, 243.5 418.2" stroke="#6c635b" stroke-width="0.85" stroke-linecap="round"/>
+            <!-- 중앙 매듭 -->
+            <g id="bowKnot">
+                <ellipse cx="240" cy="420" rx="5.2" ry="4.1" fill="#1c1916"/>
+                <path d="M 236.8 418.8 C 239 418, 241 418, 243.2 418.8" stroke="#665e56" stroke-width="0.8" stroke-linecap="round"/>
             </g>
         </g>
     </svg>
 
-    <div class="intro-hint">화면을 터치하면 바로 열립니다</div>
+    <div class="intro-hint" id="introHint">화면을 터치하면 바로 열립니다</div>
 </div>
 
 <!-- 🎵 배경음악 오디오 태그 -->
@@ -1059,7 +979,7 @@
     <div class="float-btn" onclick="copyUrl()" title="청첩장 주소 복사">🔗</div>
 </div>
 
-<!-- 우측 하단 봉투 오프닝 다시보기 버튼 -->
+<!-- 우측 하단 봉투 다시보기 버튼 -->
 <button class="replay-envelope-btn" onclick="replayIntro()">
     <span>✉️</span> 봉투 다시보기
 </button>
@@ -1077,7 +997,7 @@
 
 <div class="container">
     
-    <!-- 1. 메인 히어로 섹션 (밝고 투명한 한지 톤) -->
+    <!-- 1. 메인 히어로 섹션 -->
     <section class="hero" id="heroSection">
         <div class="hero-photo-wrap">
             <img src="main.jpg" alt="메인 웨딩 사진" class="main-img" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';">
@@ -1090,7 +1010,7 @@
         </div>
         
         <div class="hero-bottom-info">
-            <h1 class="hero-couple-names">장준혁 <span class="heart">♥</span> 강민주</h1>
+            <h1 class="hero-couple-names">장준혁 <span class="amp">&</span> 강민주</h1>
             <p class="hero-meta">
                 2027년 3월 28일 일요일 오후 2시<br>
                 <span class="hero-venue">서울대학교 이라운지</span>
@@ -1190,144 +1110,152 @@
         <p style="font-family: 'Pretendard', sans-serif; font-size: 12px; color: #9a9083; margin-top: 10px;">좌우로 넘기거나 사진을 누르면 크게 보실 수 있습니다</p>
     </section>
 
-    <!-- 5. 인터랙티브 약도 & 상세 대중교통·주차 안내 -->
+    <!-- 5. 실제 지형 기반 약도 & 간결한 핵심 교통·주차 안내 -->
     <section class="location fade-up">
         <div class="divider"></div>
         <div class="eng-title">Location</div>
         <h2 class="kor-sec-title">오시는 길</h2>
 
-        <!-- 경로별 하이라이트 필터 탭 -->
+        <!-- 경로별 강조 필터 탭 -->
         <div class="route-filter-tabs">
-            <button class="route-tab active" onclick="filterMapRoute('all', this)">전체 경로</button>
-            <button class="route-tab" onclick="filterMapRoute('snu', this)">서울대입구역</button>
-            <button class="route-tab" onclick="filterMapRoute('nakseong', this)">낙성대역</button>
+            <button class="route-tab active" onclick="filterMapRoute('all', this)">전체 보기</button>
+            <button class="route-tab" onclick="filterMapRoute('snu', this)">서울대입구</button>
+            <button class="route-tab" onclick="filterMapRoute('nakseong', this)">낙성대</button>
             <button class="route-tab" onclick="filterMapRoute('car', this)">자차·주차</button>
         </div>
         
-        <!-- 실제 지형·캠퍼스 순환도로 기반 상세 약도 SVG -->
+        <!-- 실제 지리 구도(남부순환로·관악로·신림선·외곽순환도로·윗공대) 기반 약도 -->
         <div class="map-box" id="campusMapBox">
-            <svg viewBox="0 0 420 510" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Pretendard', sans-serif;">
-                <!-- 배경 & 관악산 녹지 영역 -->
-                <rect x="0" y="0" width="420" height="510" rx="6" fill="#fcfaf5"/>
-                <path d="M 35,205 C 95,185 280,185 375,205 C 405,295 375,455 315,495 L 85,495 C 35,455 15,295 35,205 Z" fill="#f2efe7" stroke="#e4dccf" stroke-width="1.5"/>
-                <text x="210" y="255" font-size="13" fill="#a89f91" font-weight="600" text-anchor="middle" letter-spacing="1.5">서울대학교 관악캠퍼스</text>
-                <text x="210" y="272" font-size="10.5" fill="#b8b0a2" text-anchor="middle">(공과대학 · 윗공대 방면 오르막 순환로)</text>
+            <svg viewBox="0 0 420 500" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Pretendard', sans-serif;">
+                <!-- 전체 배경 -->
+                <rect x="0" y="0" width="420" height="500" rx="6" fill="#fcfaf5"/>
+
+                <!-- 관악산 녹지 & 서울대 캠퍼스 실제 형태 (북서쪽 정문 ~ 남쪽 윗공대) -->
+                <path d="M 108,200 C 175,188 282,195 342,228 C 382,272 375,375 335,442 C 292,482 185,488 125,455 C 76,422 62,332 76,260 C 82,230 92,210 108,200 Z" fill="#f1eee5" stroke="#e2d9c9" stroke-width="1.4"/>
+                <text x="218" y="302" font-size="12.5" fill="#9f9688" font-weight="600" text-anchor="middle" letter-spacing="1">서울대학교 관악캠퍼스</text>
+                <text x="218" y="318" font-size="9.5" fill="#b4ab9d" text-anchor="middle">행정관 · 중앙도서관</text>
 
                 <!-- 방위표 -->
-                <g transform="translate(388, 28)">
-                    <circle cx="0" cy="0" r="13" fill="#faf6ef" stroke="#dfd3c0" stroke-width="1"/>
-                    <path d="M0,-8 L3.5,3 L0,0.5 L-3.5,3 Z" fill="#ad8a56"/>
-                    <text x="0" y="-11" font-size="9" fill="#888" font-weight="bold" text-anchor="middle">N</text>
+                <g transform="translate(390, 26)">
+                    <circle cx="0" cy="0" r="12" fill="#faf6ef" stroke="#dfd3c0" stroke-width="1"/>
+                    <path d="M0,-7 L3,2.5 L0,0.5 L-3,2.5 Z" fill="#ad8a56"/>
+                    <text x="0" y="-10" font-size="8.5" fill="#888" font-weight="700" text-anchor="middle">N</text>
                 </g>
 
-                <!-- 지하철 2호선 라인 (상단) -->
-                <path d="M 0,52 L 420,52" stroke="#429e58" stroke-width="5" opacity="0.72"/>
-                <rect x="12" y="34" width="38" height="14" rx="7" fill="#429e58"/>
-                <text x="31" y="44" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">2호선</text>
+                <!-- 1. 남부순환로 & 지하철 2호선 (동-서) -->
+                <path d="M 0,56 L 420,56" stroke="#e5dfd3" stroke-width="11"/>
+                <path d="M 0,56 L 420,56" stroke="#3f9a55" stroke-width="3.5" opacity="0.78"/>
+                <rect x="10" y="34" width="38" height="14" rx="7" fill="#3f9a55"/>
+                <text x="29" y="44" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">2호선</text>
+                <text class="map-text" x="238" y="47" font-size="9" fill="#8e8578" text-anchor="middle">남부순환로</text>
 
-                <!-- 신림선 라인 (좌측) -->
-                <path d="M 44,52 L 44,195" stroke="#6d8cc7" stroke-width="3.5" stroke-dasharray="3 2" opacity="0.65"/>
-                <rect x="12" y="138" width="36" height="14" rx="7" fill="#6d8cc7"/>
-                <text x="30" y="148" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">신림선</text>
+                <!-- 2. 신림선 관악산(서울대)역 (정문 서쪽) -->
+                <path d="M 0,204 L 116,204" stroke="#e5dfd3" stroke-width="8"/>
+                <path d="M 0,180 L 46,204" stroke="#6c8bc4" stroke-width="3" opacity="0.7"/>
+                <circle cx="46" cy="204" r="4.5" fill="#fff" stroke="#6c8bc4" stroke-width="2.2"/>
+                <text class="map-text" x="46" y="222" font-size="9.5" fill="#5b6f94" font-weight="700" text-anchor="middle">관악산역</text>
+                <text class="map-text" x="46" y="233" font-size="8.5" fill="#8492ab" text-anchor="middle">(신림선)</text>
 
-                <!-- 주요 도로망 (관악로 & 캠퍼스 외곽 순환도로) -->
-                <!-- 관악로 (서울대입구역 -> 서울대 정문) -->
-                <path d="M 135,52 L 135,198" stroke="#e6dfd3" stroke-width="10" stroke-linecap="round"/>
-                <!-- 낙성대로 (낙성대역 -> 후문/호암교수회관 방면) -->
-                <path d="M 325,52 L 325,180 C 325,225 335,280 322,340" stroke="#e6dfd3" stroke-width="9" stroke-linecap="round" fill="none"/>
-                <!-- 캠퍼스 외곽 순환도로 (정문 -> 서쪽 순환로 -> 윗공대 301·302·310동) -->
-                <path d="M 135,198 C 95,235 82,305 98,370 C 110,415 155,432 215,432 L 285,432" stroke="#e6dfd3" stroke-width="10" stroke-linecap="round" fill="none"/>
-                <!-- 동쪽 순환로 연결 -->
-                <path d="M 322,340 C 312,390 295,425 270,432" stroke="#e6dfd3" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <!-- 3. 주요 진입 도로 (관악로 / 낙성대로 / 캠퍼스 외곽 순환도로) -->
+                <!-- 관악로 (서울대입구역 -> 관악구청 -> 서울대 정문) -->
+                <path d="M 142,56 L 142,162 C 142,182 132,196 124,206" stroke="#e5dfd3" stroke-width="9.5" fill="none" stroke-linecap="round"/>
+                <text class="map-text" x="155" y="130" font-size="9" fill="#8e8578">관악로</text>
+                <circle cx="128" cy="126" r="2.8" fill="#c7bdae"/>
+                <text class="map-text" x="120" y="129" font-size="9.5" fill="#7d7468" text-anchor="end">관악구청</text>
 
-                <!-- 캠퍼스 내부 주요 지점 표시 -->
-                <g transform="translate(135, 198)">
-                    <rect x="-24" y="-9" width="48" height="18" rx="4" fill="#fff" stroke="#cbbba3" stroke-width="1.2"/>
-                    <text x="0" y="4" font-size="10.5" fill="#4f4840" font-weight="700" text-anchor="middle">서울대 정문</text>
+                <!-- 낙성대로 (낙성대역 -> 낙성대공원 -> 후문/호암교수회관) -->
+                <path d="M 332,56 L 332,166 C 332,202 346,225 344,262" stroke="#e5dfd3" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+                <circle cx="348" cy="176" r="2.8" fill="#c7bdae"/>
+                <text class="map-text" x="355" y="179" font-size="9" fill="#7d7468">낙성대공원</text>
+
+                <!-- 서울대학교 외곽 순환도로 (타원형 루프: 정문 -> 서쪽/동쪽 순환로 -> 남쪽 윗공대) -->
+                <!-- 서쪽 순환로 (경영대·법대·공대입구 방면) -->
+                <path d="M 124,206 C 95,244 88,325 112,388 C 128,425 162,438 206,438" stroke="#e5dfd3" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <!-- 동쪽 순환로 (행정관·기숙사·후문 연결 방면) -->
+                <path d="M 124,206 C 178,200 282,214 334,258 C 358,295 346,385 304,424 C 282,438 242,440 206,438" stroke="#e5dfd3" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+
+                <!-- 캠퍼스 주요 랜드마크 (정문 / 후문 / 301·302동) -->
+                <g transform="translate(124, 206)">
+                    <rect x="-25" y="-9" width="50" height="18" rx="4" fill="#fff" stroke="#cbbba3" stroke-width="1.2"/>
+                    <text x="0" y="3.5" font-size="9.5" fill="#3f3831" font-weight="700" text-anchor="middle">서울대 정문</text>
                 </g>
-                <circle cx="195" cy="222" r="3" fill="#c7bdae"/>
-                <text class="map-text" x="195" y="214" font-size="9.5" fill="#8c8376" text-anchor="middle">행정관(본관)</text>
+                <g transform="translate(340, 256)">
+                    <rect x="-26" y="-9" width="52" height="18" rx="4" fill="#fff" stroke="#cbbba3" stroke-width="1.2"/>
+                    <text x="0" y="3.5" font-size="9" fill="#3f3831" font-weight="700" text-anchor="middle">후문·호암관</text>
+                </g>
 
-                <circle cx="324" cy="245" r="3" fill="#c7bdae"/>
-                <text class="map-text" x="315" y="248" font-size="9.5" fill="#8c8376" text-anchor="end">호암교수회관</text>
+                <!-- 301·302동 (신공학관) 건물 표시 -->
+                <rect x="134" y="374" width="66" height="28" rx="4" fill="#e8e1d4" stroke="#d4c9b6" stroke-width="1"/>
+                <text x="167" y="387" font-size="9.5" fill="#4f4840" font-weight="700" text-anchor="middle">301·302동</text>
+                <text x="167" y="398" font-size="8.2" fill="#7c7367" text-anchor="middle">신공학관</text>
 
-                <!-- 301·302동 신공학관 및 주차장 표시 -->
-                <rect x="135" y="366" width="66" height="28" rx="4" fill="#e9e2d5" stroke="#d5cab8" stroke-width="1"/>
-                <text x="168" y="379" font-size="9.5" fill="#5e564d" font-weight="600" text-anchor="middle">301·302동</text>
-                <text x="168" y="390" font-size="8.5" fill="#7c7367" text-anchor="middle">(신공학관)</text>
-
-                <!-- =============================================
-                     경로 1: 서울대입구역 3번 출구 -> 5511 / 5513
-                     ============================================= -->
+                <!-- =================================================
+                     경로 1: 서울대입구역 3번 출구 (5511 · 5513)
+                     ================================================= -->
                 <g class="svg-route-group route-snu">
-                    <path d="M 131,52 L 131,198 C 91,235 78,305 94,370 C 106,415 152,432 206,432" stroke="var(--route-blue)" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
-                    <circle cx="135" cy="52" r="6" fill="#fff" stroke="#429e58" stroke-width="3"/>
-                    <rect x="82" y="16" width="106" height="22" rx="11" fill="#2c2723"/>
-                    <text x="135" y="30.5" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">서울대입구역 3번출구</text>
-                    
-                    <!-- 버스 배지 -->
-                    <g transform="translate(52, 92)">
-                        <rect x="0" y="0" width="74" height="34" rx="6" fill="var(--route-blue)"/>
-                        <text x="37" y="14" font-size="9" fill="#dce9f7" text-anchor="middle">지선버스 탑승</text>
-                        <text x="37" y="27" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">5511 · 5513</text>
+                    <path d="M 139,56 L 139,162 C 139,182 130,195 121,206 C 92,244 85,325 109,388 C 125,425 160,438 202,438" stroke="var(--route-blue)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
+                    <circle cx="142" cy="56" r="5.5" fill="#fff" stroke="#3f9a55" stroke-width="2.8"/>
+                    <rect x="88" y="16" width="108" height="22" rx="11" fill="#2b2622"/>
+                    <text x="142" y="30.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">서울대입구역 3번출구</text>
+
+                    <g transform="translate(52, 78)">
+                        <rect x="0" y="0" width="76" height="30" rx="5" fill="var(--route-blue)"/>
+                        <text x="38" y="12.5" font-size="8.5" fill="#dce9f7" text-anchor="middle">지선버스</text>
+                        <text x="38" y="24.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">5511 · 5513</text>
                     </g>
                 </g>
 
-                <!-- =============================================
-                     경로 2: 낙성대역 4번 출구 -> 관악02-1
-                     ============================================= -->
+                <!-- =================================================
+                     경로 2: 낙성대역 4번 출구 (관악02-1)
+                     ================================================= -->
                 <g class="svg-route-group route-nakseong">
-                    <path d="M 325,52 L 325,180 C 325,225 335,280 322,340 C 312,390 295,425 270,432 L 222,432" stroke="var(--route-green)" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
-                    <circle cx="325" cy="52" r="6" fill="#fff" stroke="#429e58" stroke-width="3"/>
-                    <rect x="275" y="16" width="96" height="22" rx="11" fill="#2c2723"/>
-                    <text x="323" y="30.5" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">낙성대역 4번출구</text>
+                    <path d="M 332,56 L 332,166 C 332,202 346,225 344,262 C 356,308 345,388 304,424 C 282,438 242,440 212,438" stroke="var(--route-green)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
+                    <circle cx="332" cy="56" r="5.5" fill="#fff" stroke="#3f9a55" stroke-width="2.8"/>
+                    <rect x="282" y="16" width="98" height="22" rx="11" fill="#2b2622"/>
+                    <text x="331" y="30.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">낙성대역 4번출구</text>
 
-                    <!-- 마을버스 배지 -->
-                    <g transform="translate(334, 108)">
-                        <rect x="0" y="0" width="76" height="34" rx="6" fill="var(--route-green)"/>
-                        <text x="38" y="14" font-size="9" fill="#dcf2e4" text-anchor="middle">마을버스 탑승</text>
-                        <text x="38" y="27" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">관악02-1</text>
+                    <g transform="translate(338, 100)">
+                        <rect x="0" y="0" width="74" height="30" rx="5" fill="var(--route-green)"/>
+                        <text x="37" y="12.5" font-size="8.5" fill="#dcf2e4" text-anchor="middle">마을버스</text>
+                        <text x="37" y="24.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">관악02-1</text>
                     </g>
                 </g>
 
-                <!-- =============================================
-                     경로 3: 자차 진입 및 주차장(P) 안내
-                     ============================================= -->
+                <!-- =================================================
+                     경로 3: 자차 진입 및 주차장(P) 위치
+                     ================================================= -->
                 <g class="svg-route-group route-car">
-                    <path d="M 139,165 L 139,198 C 99,235 86,305 102,370 C 112,408 148,424 195,424" stroke="var(--route-car)" stroke-width="2.6" fill="none"/>
-                    <!-- 주차장(P) 아이콘 배지 -->
-                    <g transform="translate(152, 400)">
-                        <rect x="0" y="0" width="44" height="20" rx="4" fill="var(--route-car)"/>
-                        <text x="22" y="13.5" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">P 주차장</text>
+                    <path d="M 145,165 C 145,182 135,196 127,206 C 98,244 92,325 115,388 C 130,420 158,431 196,431" stroke="var(--route-car)" stroke-width="2.4" fill="none"/>
+                    <g transform="translate(148, 407)">
+                        <rect x="0" y="0" width="44" height="19" rx="4" fill="var(--route-car)"/>
+                        <text x="22" y="13" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">P 주차장</text>
                     </g>
-                    <text class="map-text" x="76" y="325" font-size="9.5" fill="var(--route-car)" font-weight="700" text-anchor="end">외곽순환도로</text>
-                    <text class="map-text" x="76" y="337" font-size="9" fill="var(--route-car)" text-anchor="end">윗공대 방면 직진</text>
+                    <text class="map-text" x="80" y="318" font-size="9" fill="var(--route-car)" font-weight="700" text-anchor="end">외곽순환로</text>
+                    <text class="map-text" x="80" y="329" font-size="8.5" fill="var(--route-car)" text-anchor="end">윗공대 방면</text>
                 </g>
 
                 <!-- 하차 정류장: 제2공학관 정류장 -->
-                <g transform="translate(212, 434)">
-                    <circle cx="0" cy="0" r="5.5" fill="#fff" stroke="#2c2723" stroke-width="2.2"/>
-                    <rect x="-46" y="9" width="92" height="22" rx="4" fill="#fff" stroke="#2c2723" stroke-width="1.2"/>
-                    <text x="0" y="23.5" font-size="10" fill="#2c2723" font-weight="700" text-anchor="middle">제2공학관 정류장</text>
-                    <text x="0" y="42" font-size="9" fill="#7c7367" text-anchor="middle">하차 후 도보 1분</text>
+                <g transform="translate(206, 439)">
+                    <circle cx="0" cy="0" r="5" fill="#fff" stroke="#2b2622" stroke-width="2.2"/>
+                    <rect x="-46" y="9" width="92" height="21" rx="4" fill="#fff" stroke="#2b2622" stroke-width="1.2"/>
+                    <text x="0" y="23" font-size="9.5" fill="#2b2622" font-weight="700" text-anchor="middle">제2공학관 정류장</text>
+                    <text x="0" y="40" font-size="8.5" fill="#7c7367" text-anchor="middle">하차 후 도보 1분</text>
                 </g>
 
-                <!-- 최종 목적지: 310동 엔지니어하우스 (서울대학교 이라운지) -->
-                <g transform="translate(286, 412)">
-                    <rect x="-44" y="-14" width="88" height="36" rx="6" fill="#fff" stroke="#ad8a56" stroke-width="1.8"/>
-                    <text x="0" y="1" font-size="10.5" fill="#2c2723" font-weight="700" text-anchor="middle">310동 이라운지</text>
-                    <text x="0" y="14" font-size="8.5" fill="#ad8a56" font-weight="600" text-anchor="middle">(엔지니어하우스 1층)</text>
-
-                    <!-- 목적지 핀 아이콘 -->
-                    <g transform="translate(0, -16)">
+                <!-- 최종 목적지: 310동 엔지니어하우스 (이라운지) -->
+                <g transform="translate(292, 412)">
+                    <rect x="-46" y="-12" width="92" height="34" rx="6" fill="#fff" stroke="#ad8a56" stroke-width="1.8"/>
+                    <text x="0" y="2" font-size="10.2" fill="#2b2622" font-weight="700" text-anchor="middle">310동 이라운지</text>
+                    <text x="0" y="15" font-size="8.2" fill="#ad8a56" font-weight="600" text-anchor="middle">엔지니어하우스 1층</text>
+                    <g transform="translate(0, -14)">
                         <path d="M 0,0 C -8,-8 -13,-14 -13,-20 C -13,-27 -7,-33 0,-33 C 7,-33 13,-27 13,-20 C 13,-14 8,-8 0,0 Z" fill="#c94f4f"/>
-                        <circle cx="0" cy="-20" r="4.5" fill="#fff"/>
+                        <circle cx="0" cy="-20" r="4.2" fill="#fff"/>
                     </g>
                 </g>
             </svg>
         </div>
 
-        <!-- 예식장 주소 및 지도 앱 바로가기 카드 -->
+        <!-- 예식장 주소 및 지도 앱 바로가기 -->
         <div class="venue-header-card">
             <span class="location-title">서울대학교 이라운지 (310동 엔지니어하우스)</span>
             <div class="venue-address-row">
@@ -1341,50 +1269,40 @@
             </div>
         </div>
 
-        <!-- 상세 교통 및 주차 안내 카드 리스트 -->
-        <div class="guide-cards">
-            <!-- 1. 서울대입구역 안내 -->
-            <div class="guide-card">
-                <div class="guide-card-head">
-                    <span class="guide-badge subway">2호선 추천</span>
-                    <span class="guide-card-title">서울대입구역 (3번 출구) 이용 시</span>
+        <!-- 핵심만 간결하게 정리한 교통·주차 안내 -->
+        <div class="transit-summary">
+            <div class="transit-item">
+                <div class="transit-head">
+                    <span class="transit-dot" style="background: var(--route-blue);"></span>
+                    2호선 서울대입구역 (3번 출구)
                 </div>
-                <ol class="guide-step-list">
-                    <li><b>3번 출구</b>로 나와 직진 약 80m 앞 <b>'서울대입구역' 정류장</b>으로 이동합니다.</li>
-                    <li>지선버스 <span class="bus-pill blue">5511번</span> 또는 <span class="bus-pill blue">5513번</span>에 탑승합니다. (약 15~20분 소요)</li>
-                    <li><b>'제2공학관'</b> 정류장에서 하차 후 도보 1분 거리의 <b>310동 엔지니어하우스 1층</b>으로 오시면 됩니다.</li>
-                </ol>
+                <p class="transit-body">
+                    <span class="bus-tag blue">5511</span> <span class="bus-tag blue">5513</span> 탑승 → <b>‘제2공학관’</b> 하차 (약 15~20분)<br>
+                    <span class="transit-note">하차 후 310동 엔지니어하우스 1층까지 도보 1분</span>
+                </p>
             </div>
 
-            <!-- 2. 낙성대역 안내 -->
-            <div class="guide-card">
-                <div class="guide-card-head">
-                    <span class="guide-badge subway">2호선</span>
-                    <span class="guide-card-title">낙성대역 (4번 출구) 이용 시</span>
+            <div class="transit-item">
+                <div class="transit-head">
+                    <span class="transit-dot" style="background: var(--route-green);"></span>
+                    2호선 낙성대역 (4번 출구)
                 </div>
-                <ol class="guide-step-list">
-                    <li><b>4번 출구</b>로 나와 직진 후 주유소 옆 골목(장블랑제리 방향)으로 좌회전합니다.</li>
-                    <li>마을버스 <span class="bus-pill green">관악02-1번</span>에 탑승 후 <b>'제2공학관'</b> 정류장에서 하차합니다. (약 15분 소요)</li>
-                </ol>
-                <div class="guide-tip-box">
-                    ※ <b>탑승 주의:</b> 일반 <b>'관악02번'</b>은 공대까지 올라오지 않으므로, 반드시 <b>'관악02-1번'</b> 버스를 이용해 주세요.
-                </div>
+                <p class="transit-body">
+                    <span class="bus-tag green">관악02-1</span> 탑승 → <b>‘제2공학관’</b> 하차 (약 15분)<br>
+                    <span class="transit-note">※ 일반 ‘관악02’ 버스는 공대까지 올라오지 않습니다.</span>
+                </p>
             </div>
 
-            <!-- 3. 자차 및 주차 안내 -->
-            <div class="guide-card">
-                <div class="guide-card-head">
-                    <span class="guide-badge car">자차 · 주차</span>
-                    <span class="guide-card-title">자가용 오시는 길 및 주차 안내</span>
+            <div class="transit-item">
+                <div class="transit-head">
+                    <span class="transit-dot" style="background: var(--route-car);"></span>
+                    자가용 · 주차 안내
                 </div>
-                <ol class="guide-step-list">
-                    <li>내비게이션에 <b>'서울대학교 이라운지'</b> 또는 <b>'서울대학교 엔지니어하우스(310동)'</b>를 검색해 주세요.</li>
-                    <li><b>서울대 정문</b> 진입 후 캠퍼스 <b>외곽 순환도로</b>를 따라 <b>'공과대학(윗공대)'</b> 방면으로 약 2.5km 올라오시면 됩니다.</li>
-                    <li><b>주차 위치:</b> 310동(엔지니어하우스) 주차장 또는 바로 옆 301·302동(신공학관) 주차장을 이용해 주세요.</li>
-                </ol>
-                <div class="guide-tip-box">
-                    ※ <b>주차권 안내:</b> 예식장(이라운지) 입구 안내데스크에서 <b>하객 무료 주차권</b>을 수령하실 수 있습니다. (주말에는 교내 중앙도로가 통제되므로 외곽 순환도로로 진입해 주세요.)
-                </div>
+                <p class="transit-body">
+                    내비게이션 <b>‘서울대학교 이라운지’</b> 또는 <b>‘서울대 310동’</b> 검색<br>
+                    <b>310동</b> 또는 <b>301·302동 주차장</b> 이용 (예식장 입구 무료 주차권 배부)
+                    <span class="transit-note">※ 주말 정문 진입 후 외곽 순환도로 따라 윗공대 방면으로 올라오세요.</span>
+                </p>
             </div>
         </div>
     </section>
@@ -1487,106 +1405,203 @@
 
 <script>
     let submitted = false;
+    let introRaf = null;
     let introTimers = [];
-    let peelAnimFrame = null;
 
     // =========================================================
-    // 🎀 1. 실크 리본 풀림 & 양문형 카드 오픈 물리 애니메이션
+    // 🎀 1. 영상 동일 시퀀스: 리본 풀림 & 봉투 오픈 물리 타임라인
     // =========================================================
-    function animatePeelingCords(durationMs) {
-        const leftCord = document.getElementById('peelCordLeft');
-        const rightCord = document.getElementById('peelCordRight');
-        const startTime = performance.now();
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
 
-        function step(now) {
-            const elapsed = now - startTime;
-            const t = Math.min(elapsed / durationMs, 1);
-            // 부드러운 easeInOutCubic 곡선
-            const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    function setInitialRibbonState() {
+        const cordL = document.getElementById('cordLeft');
+        const cordR = document.getElementById('cordRight');
+        const tailL = document.getElementById('tailLeft');
+        const tailR = document.getElementById('tailRight');
+        const loopL = document.getElementById('loopLeft');
+        const loopR = document.getElementById('loopRight');
+        const knot = document.getElementById('bowKnot');
+        const doorL = document.getElementById('doorLeft');
+        const doorR = document.getElementById('doorRight');
+        const seamGlow = document.getElementById('doorSeamGlow');
+        const hint = document.getElementById('introHint');
 
-            // 문이 열릴 때 세로 끈이 중앙(240)에서 좌우(0, 480)로 우아한 S자 커브를 그리며 갈라짐
-            const spreadTop = ease * 235;
-            const spreadMid = ease * 210;
-            const tailX = ease * 190;
+        cordL.setAttribute('d', 'M 0 420 Q 120 420 239 420 L 239 420');
+        cordR.setAttribute('d', 'M 480 420 Q 360 420 241 420 L 241 420');
+        cordL.style.opacity = '1';
+        cordR.style.opacity = '1';
 
-            const lxTop = (239.2 - spreadTop).toFixed(1);
-            const lxMid = (239.2 - spreadMid).toFixed(1);
-            const lxTail = (168 - tailX).toFixed(1);
+        tailL.setAttribute('d', 'M 239 421 C 234 540, 218 680, 198 840');
+        tailR.setAttribute('d', 'M 241 421 C 246 540, 262 680, 282 840');
+        tailL.style.opacity = '1';
+        tailR.style.opacity = '1';
 
-            const rxTop = (240.8 + spreadTop).toFixed(1);
-            const rxMid = (240.8 + spreadMid).toFixed(1);
-            const rxTail = (312 + tailX).toFixed(1);
+        loopL.setAttribute('d', 'M 239 420 C 216 382, 162 384, 166 410 C 170 434, 216 426, 239 420');
+        loopR.setAttribute('d', 'M 241 420 C 264 382, 318 384, 314 410 C 310 434, 264 426, 241 420');
+        loopL.style.opacity = '1';
+        loopR.style.opacity = '1';
 
-            leftCord.setAttribute('d', `M ${lxTop} 0 C ${lxTop} 210, ${lxMid} 330, ${lxMid} 420 C ${(lxMid - 14).toFixed(1)} 495, ${(lxMid - 42).toFixed(1)} 565, ${lxTail} 625`);
-            rightCord.setAttribute('d', `M ${rxTop} 0 C ${rxTop} 210, ${rxMid} 330, ${rxMid} 420 C ${(rxMid + 14).toFixed(1)} 495, ${(rxMid + 42).toFixed(1)} 565, ${rxTail} 625`);
+        knot.style.opacity = '1';
+        knot.setAttribute('transform', 'translate(0,0)');
 
-            if (t < 1) {
-                peelAnimFrame = requestAnimationFrame(step);
-            }
-        }
-        peelAnimFrame = requestAnimationFrame(step);
-    }
+        doorL.style.transform = 'translateX(0%)';
+        doorR.style.transform = 'translateX(0%)';
+        seamGlow.style.opacity = '0';
+        hint.style.opacity = '0.8';
 
-    function resetPeelingCords() {
-        if (peelAnimFrame) cancelAnimationFrame(peelAnimFrame);
-        document.getElementById('peelCordLeft').setAttribute('d', 'M 239.2 0 L 239.2 420 C 226 485, 198 560, 168 625');
-        document.getElementById('peelCordRight').setAttribute('d', 'M 240.8 0 L 240.8 420 C 254 485, 282 560, 312 625');
+        document.querySelectorAll('#inviteChars span').forEach(s => s.classList.remove('show'));
     }
 
     function playIntroSequence() {
         const stage = document.getElementById('introStage');
-        const innerLetter = document.getElementById('innerLetter');
         const heroSection = document.getElementById('heroSection');
+        const cordL = document.getElementById('cordLeft');
+        const cordR = document.getElementById('cordRight');
+        const tailL = document.getElementById('tailLeft');
+        const tailR = document.getElementById('tailRight');
+        const loopL = document.getElementById('loopLeft');
+        const loopR = document.getElementById('loopRight');
+        const knot = document.getElementById('bowKnot');
+        const doorL = document.getElementById('doorLeft');
+        const doorR = document.getElementById('doorRight');
+        const seamGlow = document.getElementById('doorSeamGlow');
+        const hint = document.getElementById('introHint');
 
-        introTimers.forEach(id => clearTimeout(id));
+        if (introRaf) cancelAnimationFrame(introRaf);
+        introTimers.forEach(t => clearTimeout(t));
         introTimers = [];
-        resetPeelingCords();
 
-        // 초기 상태 리셋
         stage.style.display = 'flex';
-        stage.classList.remove('untie-bow', 'doors-open', 'dissolve-out');
-        innerLetter.classList.remove('revealed');
+        stage.classList.remove('dissolve-out');
         heroSection.classList.remove('hero-active');
+        setInitialRibbonState();
 
-        // 1단계 (0.75s): 중앙 매듭과 리본 고리, 가로 실크 끈이 풀림
-        introTimers.push(setTimeout(() => {
-            stage.classList.add('untie-bow');
-        }, 750));
+        const startTime = performance.now();
+        let charsTriggered = false;
+        let dissolveTriggered = false;
 
-        // 2단계 (1.4s): 양문형 카드 도어가 입체적으로 열리며 세로 실크 끈이 좌우 S곡선으로 걷힘
-        introTimers.push(setTimeout(() => {
-            stage.classList.add('doors-open');
-            animatePeelingCords(1400);
-        }, 1400));
+        function tick(now) {
+            const elapsed = now - startTime;
 
-        // 3단계 (2.05s): 안쪽 편지지 ('초 대 합 니 다') 은은하게 등장
-        introTimers.push(setTimeout(() => {
-            innerLetter.classList.add('revealed');
-        }, 2050));
+            // [Phase 1: 750ms ~ 2350ms] 양쪽 리본 고리가 중앙 매듭 안으로 실제로 당겨지며 풀림
+            if (elapsed >= 750 && elapsed <= 2450) {
+                const p1 = Math.min((elapsed - 750) / 1600, 1);
+                const e1 = easeInOutCubic(p1);
 
-        // 4단계 (3.9s): 메인 웨딩 화보로 부드럽게 크로스 디졸브
-        introTimers.push(setTimeout(() => {
-            stage.classList.add('dissolve-out');
-            heroSection.classList.add('hero-active');
-        }, 3900));
+                // 고리 크기가 1 -> 0.04 로 매듭을 향해 쪼그라듦
+                const scale = Math.max(1 - e1, 0.02);
+                const lCx1 = lerp(239, 216, scale), lCy1 = lerp(420, 382, scale);
+                const lCx2 = lerp(239, 162, scale), lCy2 = lerp(420, 384, scale);
+                const lPx  = lerp(239, 166, scale), lPy  = lerp(420, 410, scale);
+                const lCx3 = lerp(239, 170, scale), lCy3 = lerp(420, 434, scale);
+                const lCx4 = lerp(239, 216, scale), lCy4 = lerp(420, 426, scale);
 
-        // 5단계 (5.1s): 인트로 레이어 숨김
-        introTimers.push(setTimeout(() => {
-            stage.style.display = 'none';
-        }, 5100));
+                const rCx1 = lerp(241, 264, scale), rCy1 = lerp(420, 382, scale);
+                const rCx2 = lerp(241, 318, scale), rCy2 = lerp(420, 384, scale);
+                const rPx  = lerp(241, 314, scale), rPy  = lerp(420, 410, scale);
+                const rCx3 = lerp(241, 310, scale), rCy3 = lerp(420, 434, scale);
+                const rCx4 = lerp(241, 264, scale), rCy4 = lerp(420, 426, scale);
+
+                loopL.setAttribute('d', `M 239 420 C ${lCx1.toFixed(1)} ${lCy1.toFixed(1)}, ${lCx2.toFixed(1)} ${lCy2.toFixed(1)}, ${lPx.toFixed(1)} ${lPy.toFixed(1)} C ${lCx3.toFixed(1)} ${lCy3.toFixed(1)}, ${lCx4.toFixed(1)} ${lCy4.toFixed(1)}, 239 420`);
+                loopR.setAttribute('d', `M 241 420 C ${rCx1.toFixed(1)} ${rCy1.toFixed(1)}, ${rCx2.toFixed(1)} ${rCy2.toFixed(1)}, ${rPx.toFixed(1)} ${rPy.toFixed(1)} C ${rCx3.toFixed(1)} ${rCy3.toFixed(1)}, ${rCx4.toFixed(1)} ${rCy4.toFixed(1)}, 241 420`);
+
+                // 꼬리 끈이 당겨지며 중앙선 쪽으로 모임
+                const tailBotL = lerp(198, 232, e1);
+                const tailBotR = lerp(282, 248, e1);
+                const tailMidL = lerp(218, 236, e1);
+                const tailMidR = lerp(262, 244, e1);
+                tailL.setAttribute('d', `M 239 421 C 237 540, ${tailMidL.toFixed(1)} 680, ${tailBotL.toFixed(1)} 840`);
+                tailR.setAttribute('d', `M 241 421 C 243 540, ${tailMidR.toFixed(1)} 680, ${tailBotR.toFixed(1)} 840`);
+
+                if (p1 > 0.82) {
+                    const fadeKnot = 1 - (p1 - 0.82) / 0.18;
+                    knot.style.opacity = Math.max(fadeKnot, 0).toFixed(2);
+                    loopL.style.opacity = Math.max(fadeKnot, 0).toFixed(2);
+                    loopR.style.opacity = Math.max(fadeKnot, 0).toFixed(2);
+                }
+            }
+
+            // [Phase 2: 2400ms ~ 4200ms] 가로 끈이 중앙에서 )( 형태로 우아하게 흘러내리며 양쪽 봉투 문 오픈
+            if (elapsed >= 2400 && elapsed <= 4300) {
+                const p2 = Math.min((elapsed - 2400) / 1750, 1);
+                const e2 = easeInOutCubic(p2);
+
+                // 기존 정적 꼬리 숨기고, 가로+세로가 하나로 연결된 유려한 곡선 끈으로 전환
+                tailL.style.opacity = '0';
+                tailR.style.opacity = '0';
+                knot.style.opacity = '0';
+                loopL.style.opacity = '0';
+                hint.style.opacity = '0';
+
+                // 좌측 끈: (0, yEdge)에서 부드럽게 휘어져 아래쪽 (xBot, 840)으로 흘러내림
+                const yEdge = lerp(420, 740, Math.pow(e2, 1.35));
+                const ctrlX_L = lerp(236, 48, e2);
+                const ctrlY = lerp(420, 620, e2);
+                const botX_L = lerp(233, -40, Math.pow(e2, 1.15));
+
+                const ctrlX_R = lerp(244, 432, e2);
+                const botX_R = lerp(247, 520, Math.pow(e2, 1.15));
+
+                cordL.setAttribute('d', `M -6 ${yEdge.toFixed(1)} Q ${ctrlX_L.toFixed(1)} ${ctrlY.toFixed(1)} ${botX_L.toFixed(1)} 846`);
+                cordR.setAttribute('d', `M 486 ${yEdge.toFixed(1)} Q ${ctrlX_R.toFixed(1)} ${ctrlY.toFixed(1)} ${botX_R.toFixed(1)} 846`);
+
+                if (p2 > 0.78) {
+                    const cordFade = 1 - (p2 - 0.78) / 0.22;
+                    cordL.style.opacity = Math.max(cordFade, 0).toFixed(2);
+                    cordR.style.opacity = Math.max(cordFade, 0).toFixed(2);
+                }
+
+                // 봉투 양쪽 문이 끈이 벌어지는 타이밍(p2 >= 0.22)에 맞춰 부드럽게 슬라이드 오픈
+                if (p2 >= 0.22) {
+                    const doorP = Math.min((p2 - 0.22) / 0.78, 1);
+                    const doorE = easeOutQuart(doorP);
+                    const shift = (doorE * 102).toFixed(2);
+                    doorL.style.transform = `translateX(-${shift}%)`;
+                    doorR.style.transform = `translateX(${shift}%)`;
+                    seamGlow.style.opacity = doorP < 0.5 ? (doorP * 2).toFixed(2) : ((1 - doorP) * 2).toFixed(2);
+                }
+            }
+
+            // [Phase 3: 3950ms] '초 대 합 니 다' 한 글자씩 순차 페이드인
+            if (elapsed >= 3950 && !charsTriggered) {
+                charsTriggered = true;
+                const chars = document.querySelectorAll('#inviteChars span');
+                chars.forEach((ch, idx) => {
+                    introTimers.push(setTimeout(() => {
+                        ch.classList.add('show');
+                    }, idx * 170));
+                });
+            }
+
+            // [Phase 4: 5800ms] 메인 웨딩 사진으로 부드럽게 디졸브 전환
+            if (elapsed >= 5800 && !dissolveTriggered) {
+                dissolveTriggered = true;
+                stage.classList.add('dissolve-out');
+                heroSection.classList.add('hero-active');
+                introTimers.push(setTimeout(() => {
+                    stage.style.display = 'none';
+                }, 1150));
+                return;
+            }
+
+            introRaf = requestAnimationFrame(tick);
+        }
+
+        introRaf = requestAnimationFrame(tick);
     }
 
     function skipIntro() {
         const stage = document.getElementById('introStage');
         const heroSection = document.getElementById('heroSection');
-        introTimers.forEach(id => clearTimeout(id));
-        if (peelAnimFrame) cancelAnimationFrame(peelAnimFrame);
-
-        stage.classList.add('untie-bow', 'doors-open', 'dissolve-out');
+        if (introRaf) cancelAnimationFrame(introRaf);
+        introTimers.forEach(t => clearTimeout(t));
+        stage.classList.add('dissolve-out');
         heroSection.classList.add('hero-active');
         setTimeout(() => {
             stage.style.display = 'none';
-        }, 750);
+        }, 700);
     }
 
     function replayIntro() {
@@ -1603,7 +1618,6 @@
         if (routeType !== 'all') {
             mapBox.classList.add('filter-' + routeType);
         }
-
         document.querySelectorAll('.route-tab').forEach(tab => tab.classList.remove('active'));
         btnEl.classList.add('active');
     }
@@ -1617,9 +1631,7 @@
     function updateGallerySlider() {
         const track = document.getElementById('galleryTrack');
         track.style.transform = `translateX(-${currentSlideIdx * 100}%)`;
-
-        const thumbs = document.querySelectorAll('.gallery-thumb');
-        thumbs.forEach((thumb, idx) => {
+        document.querySelectorAll('.gallery-thumb').forEach((thumb, idx) => {
             thumb.classList.toggle('active', idx === currentSlideIdx);
         });
     }
@@ -1637,16 +1649,10 @@
     (function initGallerySwipe() {
         const slider = document.getElementById('gallerySlider');
         let startX = 0;
-        slider.addEventListener('touchstart', (e) => {
-            startX = e.touches[0].clientX;
-        }, { passive: true });
-
+        slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
         slider.addEventListener('touchend', (e) => {
-            const endX = e.changedTouches[0].clientX;
-            const diff = startX - endX;
-            if (Math.abs(diff) > 40) {
-                moveGallerySlide(diff > 0 ? 1 : -1);
-            }
+            const diff = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 40) moveGallerySlide(diff > 0 ? 1 : -1);
         }, { passive: true });
     })();
 
@@ -1667,18 +1673,16 @@
     }
 
     // =========================================================
-    // 📅 디데이 계산 & 캘린더 & 편의 기능
+    // 📅 디데이 · 캘린더 · 편의 기능
     // =========================================================
     function calculateDday() {
         const weddingDate = new Date("2027-03-28T14:00:00").getTime();
         const today = new Date().getTime();
-        const distance = weddingDate - today;
-        const days = Math.ceil(distance / (1000 * 60 * 60 * 24));
-        const ddayElement = document.getElementById("d-day-text");
-        
-        if (days > 0) ddayElement.innerHTML = `준혁 ♥ 민주의 결혼식이 <strong>${days}일</strong> 남았습니다.`;
-        else if (days === 0) ddayElement.innerHTML = `오늘은 준혁 ♥ 민주의 <strong>결혼식 날</strong>입니다!`;
-        else ddayElement.innerHTML = `준혁 ♥ 민주의 결혼식이 <strong>${Math.abs(days)}일</strong> 지났습니다.`;
+        const days = Math.ceil((weddingDate - today) / (1000 * 60 * 60 * 24));
+        const el = document.getElementById("d-day-text");
+        if (days > 0) el.innerHTML = `준혁 ♥ 민주의 결혼식이 <strong>${days}일</strong> 남았습니다.`;
+        else if (days === 0) el.innerHTML = `오늘은 준혁 ♥ 민주의 <strong>결혼식 날</strong>입니다!`;
+        else el.innerHTML = `준혁 ♥ 민주의 결혼식이 <strong>${Math.abs(days)}일</strong> 지났습니다.`;
     }
     
     function copyToClipboard(text, label) {
@@ -1718,7 +1722,6 @@
     function toggleBgm() {
         const audio = document.getElementById('bgmAudio');
         const topBtn = document.getElementById('bgmBtn');
-
         if (isPlaying) {
             audio.pause();
             topBtn.classList.remove('playing');
@@ -1734,8 +1737,7 @@
     }
 
     function toggleMealBox(isAttending, boxId) {
-        const mealBox = document.getElementById(boxId);
-        mealBox.style.display = isAttending ? 'block' : 'none';
+        document.getElementById(boxId).style.display = isAttending ? 'block' : 'none';
     }
 
     function copyUrl() {

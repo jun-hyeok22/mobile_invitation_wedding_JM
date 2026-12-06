@@ -47,7 +47,7 @@
         }
 
         /* =========================================================
-           🎀 1. 영상 동일 시퀀스: 실크 리본 풀림 & 양문형 봉투 인트로
+           🎀 1. 연속 물리 리본 풀림 & 양문형 봉투 인트로
            ========================================================= */
         .intro-stage {
             position: fixed;
@@ -59,12 +59,12 @@
             height: 100vh;
             height: 100dvh;
             z-index: 3000;
-            background-color: #f6f2eb;
+            background-color: #ebe4d8;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 1.05s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             user-select: none;
         }
@@ -74,91 +74,75 @@
             pointer-events: none;
         }
 
-        /* 안쪽 편지지 (따뜻한 코튼 아이보리 + 중앙 여백) */
-        .inner-letter-sheet {
+        /* 안쪽 편지지 (봉투가 열리면 드러나는 크림 속지 + 외곽 프레임 여백) */
+        .inner-envelope-bed {
             position: absolute;
             inset: 0;
             z-index: 1;
-            background-color: #f8f4ed;
-            background-image: radial-gradient(rgba(173, 138, 86, 0.045) 1px, transparent 0);
-            background-size: 14px 14px;
+            background: linear-gradient(180deg, #e9e2d6 0%, #e4dccf 100%);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* 안쪽 편지지 상하단 미세 음영 프레임 */
         .inner-letter-card {
             width: 78%;
-            height: 82%;
-            background: linear-gradient(180deg, #fbf9f4 0%, #f7f3eb 100%);
-            box-shadow: 0 8px 34px rgba(43, 38, 34, 0.06);
+            height: 88%;
+            background-color: #f9f6f0;
+            background-image: radial-gradient(rgba(165, 145, 118, 0.045) 1px, transparent 0);
+            background-size: 14px 14px;
+            box-shadow: 0 8px 32px rgba(43, 38, 34, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* 세로형 '초 대 합 니 다' (한 글자씩 순차 등장) */
+        /* 세로형 '초 대 합 니 다' */
         .vertical-invite-chars {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             font-family: 'Gowun Batang', serif;
-            font-size: 21px;
+            font-size: 19px;
             font-weight: 400;
-            color: #3d3731;
+            color: #4f4841;
             line-height: 1;
         }
         .vertical-invite-chars span {
             opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
+            transform: translateY(5px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
         .vertical-invite-chars span.show {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* 양문형 봉투 날개 (중앙에서 부드럽게 벌어지며 안쪽 그림자 노출) */
+        /* 양문형 종이 봉투 날개 (겹치는 따뜻한 그림자 연출) */
         .envelope-door {
             position: absolute;
             top: 0;
             width: 50%;
             height: 100%;
             z-index: 2;
-            background-color: #f4f0e8;
-            background-image: radial-gradient(rgba(150, 130, 100, 0.04) 1px, transparent 0);
+            background-color: #f6f3ed;
+            background-image: radial-gradient(rgba(155, 138, 114, 0.04) 1px, transparent 0);
             background-size: 12px 12px;
             will-change: transform;
         }
         .envelope-door.left {
             left: 0;
-            border-right: 1px solid rgba(43, 38, 34, 0.09);
-            box-shadow: 8px 0 26px rgba(43, 38, 34, 0.07);
+            border-right: 1px solid rgba(90, 78, 64, 0.14);
+            box-shadow: 14px 0 32px rgba(154, 126, 86, 0.22);
         }
         .envelope-door.right {
             right: 0;
-            border-left: 1px solid rgba(43, 38, 34, 0.09);
-            box-shadow: -8px 0 26px rgba(43, 38, 34, 0.07);
+            border-left: 1px solid rgba(90, 78, 64, 0.14);
+            box-shadow: -14px 0 32px rgba(154, 126, 86, 0.22);
         }
 
-        /* 문이 벌어질 때 중앙에 은은하게 비치는 샴페인 톤 깊이감 */
-        .door-seam-glow {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 34px;
-            transform: translateX(-50%);
-            background: linear-gradient(90deg, rgba(196, 174, 140, 0.22) 0%, rgba(196, 174, 140, 0) 50%, rgba(196, 174, 140, 0.22) 100%);
-            z-index: 1;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-        }
-
-        /* 전체 화면 실크 끈 SVG 레이어 */
+        /* 실크 끈 & 리본 매듭 SVG 레이어 */
         .ribbon-svg-layer {
             position: absolute;
             inset: 0;
@@ -170,15 +154,15 @@
 
         .intro-hint {
             position: absolute;
-            bottom: 28px;
+            bottom: 26px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 5;
             font-family: 'Pretendard', sans-serif;
             font-size: 11px;
-            color: #9c9285;
+            color: #9b9184;
             letter-spacing: 0.07em;
-            opacity: 0.8;
+            opacity: 0.82;
             transition: opacity 0.45s ease;
         }
 
@@ -286,7 +270,7 @@
         .replay-envelope-btn:hover { transform: translateY(-2px); }
 
         /* =========================================================
-           2. 메인 히어로 섹션 (검정 배경 제로 · 밝은 한지 톤 연결)
+           2. 메인 히어로 섹션 (검정 배경 없음 · 밝은 한지 톤 연결)
            ========================================================= */
         .hero {
             padding: 0;
@@ -644,7 +628,7 @@
         .lightbox-next { right: 12px; }
 
         /* =========================================================
-           6. 실제 지형 기반 약도 & 핵심 교통·주차 안내
+           6. 2단 구조(전체 진입 + 윗공대 상세) 약도 & 핵심 교통 안내
            ========================================================= */
         .route-filter-tabs {
             display: grid;
@@ -699,7 +683,7 @@
             border: 1px solid var(--gold-light);
             border-radius: 8px;
             padding: 18px 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-family: 'Pretendard', sans-serif;
         }
         .venue-header-card .location-title {
@@ -736,19 +720,19 @@
             background: var(--card-bg);
             border: 1px solid var(--gold-light);
             border-radius: 8px;
-            padding: 6px 18px;
+            padding: 4px 18px;
             text-align: left;
             font-family: 'Pretendard', sans-serif;
         }
         .transit-item {
-            padding: 16px 0;
+            padding: 15px 0;
             border-bottom: 1px solid #efe8dc;
         }
         .transit-item:last-child {
             border-bottom: none;
         }
         .transit-head {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             color: var(--main-color);
             margin-bottom: 6px;
@@ -757,16 +741,16 @@
             gap: 6px;
         }
         .transit-dot {
-            width: 7px;
-            height: 7px;
+            width: 6.5px;
+            height: 6.5px;
             border-radius: 50%;
             display: inline-block;
         }
         .transit-body {
             margin: 0;
-            font-size: 13.5px;
+            font-size: 13px;
             color: var(--text-gray);
-            line-height: 1.75;
+            line-height: 1.8;
         }
         .transit-body b {
             color: var(--main-color);
@@ -776,19 +760,13 @@
             display: inline-block;
             padding: 0 6px;
             border-radius: 3px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             color: white;
             line-height: 1.6;
         }
         .bus-tag.blue { background-color: var(--route-blue); }
         .bus-tag.green { background-color: var(--route-green); }
-        .transit-note {
-            display: block;
-            margin-top: 4px;
-            font-size: 12px;
-            color: #8b7e6d;
-        }
 
         /* =========================================================
            7. R.S.V.P 섹션 (새 구글 폼 연동)
@@ -913,11 +891,11 @@
 <body>
 
 <!-- =========================================================
-     🎀 1. 영상 동일 시퀀스: 실크 리본 풀림 & 양문형 봉투 인트로
+     🎀 1. 연속 물리 리본 풀림 & 양문형 봉투 인트로
      ========================================================= -->
 <div class="intro-stage" id="introStage" onclick="skipIntro()">
-    <!-- 안쪽 편지지 ('초 대 합 니 다') -->
-    <div class="inner-letter-sheet">
+    <!-- 안쪽 크림 편지지 ('초 대 합 니 다') -->
+    <div class="inner-envelope-bed">
         <div class="inner-letter-card">
             <div class="vertical-invite-chars" id="inviteChars">
                 <span>초</span>
@@ -929,38 +907,31 @@
         </div>
     </div>
 
-    <!-- 문이 열릴 때 중앙의 따뜻한 그림자 -->
-    <div class="door-seam-glow" id="doorSeamGlow"></div>
-
-    <!-- 좌측 / 우측 종이 봉투 날개 -->
+    <!-- 좌측 / 우측 종이 봉투 문 -->
     <div class="envelope-door left" id="doorLeft"></div>
     <div class="envelope-door right" id="doorRight"></div>
 
-    <!-- 실크 끈 & 리본 매듭 물리 애니메이션 SVG -->
+    <!-- 연속 실크 끈 & 리본 매듭 SVG -->
     <svg class="ribbon-svg-layer" viewBox="0 0 480 840" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <filter id="cordSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#1a1613" flood-opacity="0.22"/>
+            <filter id="cordDropShadow" x="-12%" y="-12%" width="124%" height="124%">
+                <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#1b1714" flood-opacity="0.22"/>
             </filter>
         </defs>
 
-        <g filter="url(#cordSoftShadow)">
-            <!-- 좌/우 메인 실크 끈 (가로 묶임 -> 풀리면서 우아한 )( 곡선으로 흘러내림) -->
-            <path id="cordLeft" d="M 0 420 L 239 420 L 239 420" stroke="#1e1b18" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="cordRight" d="M 480 420 L 241 420 L 241 420" stroke="#1e1b18" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <g filter="url(#cordDropShadow)">
+            <!-- 좌/우 단일 연속 끈 (가로 묶임 -> 직각 코너 -> 꼬리 -> )( 아치 낙하까지 끊김 없음) -->
+            <path id="leftString" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="rightString" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- 아래로 길게 늘어지는 두 가닥의 실크 꼬리 -->
-            <path id="tailLeft" d="M 239 421 C 234 540, 218 680, 198 840" stroke="#1e1b18" stroke-width="1.95" stroke-linecap="round"/>
-            <path id="tailRight" d="M 241 421 C 246 540, 262 680, 282 840" stroke="#1e1b18" stroke-width="1.95" stroke-linecap="round"/>
+            <!-- 좌/우 리본 고리 (매듭 안으로 당겨지며 풀림) -->
+            <path id="loopLeft" stroke="#1d1a17" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="loopRight" stroke="#1d1a17" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- 좌/우 리본 고리 (당겨지며 매듭 안으로 빨려들어감) -->
-            <path id="loopLeft" d="M 239 420 C 216 382, 162 384, 166 410 C 170 434, 216 426, 239 420" stroke="#1e1b18" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="loopRight" d="M 241 420 C 264 382, 318 384, 314 410 C 310 434, 264 426, 241 420" stroke="#1e1b18" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- 중앙 매듭 -->
+            <!-- 중앙 실크 매듭 -->
             <g id="bowKnot">
-                <ellipse cx="240" cy="420" rx="5.2" ry="4.1" fill="#1c1916"/>
-                <path d="M 236.8 418.8 C 239 418, 241 418, 243.2 418.8" stroke="#665e56" stroke-width="0.8" stroke-linecap="round"/>
+                <ellipse cx="240" cy="410" rx="4.6" ry="3.6" fill="#1a1714"/>
+                <path d="M 237.2 409 C 239 408.2, 241 408.2, 242.8 409" stroke="#645c54" stroke-width="0.75" stroke-linecap="round"/>
             </g>
         </g>
     </svg>
@@ -1110,13 +1081,13 @@
         <p style="font-family: 'Pretendard', sans-serif; font-size: 12px; color: #9a9083; margin-top: 10px;">좌우로 넘기거나 사진을 누르면 크게 보실 수 있습니다</p>
     </section>
 
-    <!-- 5. 실제 지형 기반 약도 & 간결한 핵심 교통·주차 안내 -->
+    <!-- 5. 전면 재설계된 2단 약도(전체 진입 + 윗공대 근접 배치) & 핵심 교통 안내 -->
     <section class="location fade-up">
         <div class="divider"></div>
         <div class="eng-title">Location</div>
         <h2 class="kor-sec-title">오시는 길</h2>
 
-        <!-- 경로별 강조 필터 탭 -->
+        <!-- 경로 필터 탭 -->
         <div class="route-filter-tabs">
             <button class="route-tab active" onclick="filterMapRoute('all', this)">전체 보기</button>
             <button class="route-tab" onclick="filterMapRoute('snu', this)">서울대입구</button>
@@ -1124,134 +1095,170 @@
             <button class="route-tab" onclick="filterMapRoute('car', this)">자차·주차</button>
         </div>
         
-        <!-- 실제 지리 구도(남부순환로·관악로·신림선·외곽순환도로·윗공대) 기반 약도 -->
+        <!-- 2단 약도 SVG: 상단(전체 캠퍼스 진입 경로) + 하단(310동·301·302동 실제 근접 확대도) -->
         <div class="map-box" id="campusMapBox">
-            <svg viewBox="0 0 420 500" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Pretendard', sans-serif;">
+            <svg viewBox="0 0 420 578" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Pretendard', sans-serif;">
                 <!-- 전체 배경 -->
-                <rect x="0" y="0" width="420" height="500" rx="6" fill="#fcfaf5"/>
+                <rect x="0" y="0" width="420" height="578" rx="6" fill="#fcfaf5"/>
 
-                <!-- 관악산 녹지 & 서울대 캠퍼스 실제 형태 (북서쪽 정문 ~ 남쪽 윗공대) -->
-                <path d="M 108,200 C 175,188 282,195 342,228 C 382,272 375,375 335,442 C 292,482 185,488 125,455 C 76,422 62,332 76,260 C 82,230 92,210 108,200 Z" fill="#f1eee5" stroke="#e2d9c9" stroke-width="1.4"/>
-                <text x="218" y="302" font-size="12.5" fill="#9f9688" font-weight="600" text-anchor="middle" letter-spacing="1">서울대학교 관악캠퍼스</text>
-                <text x="218" y="318" font-size="9.5" fill="#b4ab9d" text-anchor="middle">행정관 · 중앙도서관</text>
+                <!-- =================================================
+                     [상단] 전체 진입도 (지하철역 -> 정문/후문 -> 윗공대 단지)
+                     ================================================= -->
+                <!-- 서울대 관악캠퍼스 부지 영역 -->
+                <path d="M 102,168 C 170,156 278,166 334,198 C 368,236 364,316 322,356 C 282,388 164,388 118,358 C 76,328 72,248 86,196 C 90,182 95,174 102,168 Z" fill="#f1eee5" stroke="#e2d9c9" stroke-width="1.3"/>
+                <text x="218" y="246" font-size="12" fill="#9a9183" font-weight="600" text-anchor="middle" letter-spacing="1">서울대학교 관악캠퍼스</text>
+                <text x="218" y="261" font-size="9" fill="#b4ab9d" text-anchor="middle">행정관 · 중앙도서관</text>
 
                 <!-- 방위표 -->
-                <g transform="translate(390, 26)">
-                    <circle cx="0" cy="0" r="12" fill="#faf6ef" stroke="#dfd3c0" stroke-width="1"/>
-                    <path d="M0,-7 L3,2.5 L0,0.5 L-3,2.5 Z" fill="#ad8a56"/>
-                    <text x="0" y="-10" font-size="8.5" fill="#888" font-weight="700" text-anchor="middle">N</text>
+                <g transform="translate(394, 24)">
+                    <circle cx="0" cy="0" r="11" fill="#faf6ef" stroke="#dfd3c0" stroke-width="1"/>
+                    <path d="M0,-6.5 L2.8,2.2 L0,0.4 L-2.8,2.2 Z" fill="#ad8a56"/>
+                    <text x="0" y="-9.5" font-size="8" fill="#888" font-weight="700" text-anchor="middle">N</text>
                 </g>
 
-                <!-- 1. 남부순환로 & 지하철 2호선 (동-서) -->
-                <path d="M 0,56 L 420,56" stroke="#e5dfd3" stroke-width="11"/>
-                <path d="M 0,56 L 420,56" stroke="#3f9a55" stroke-width="3.5" opacity="0.78"/>
-                <rect x="10" y="34" width="38" height="14" rx="7" fill="#3f9a55"/>
-                <text x="29" y="44" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">2호선</text>
-                <text class="map-text" x="238" y="47" font-size="9" fill="#8e8578" text-anchor="middle">남부순환로</text>
+                <!-- 2호선 남부순환로 -->
+                <path d="M 0,50 L 420,50" stroke="#e5dfd3" stroke-width="10"/>
+                <path d="M 0,50 L 420,50" stroke="#3f9a55" stroke-width="3.2" opacity="0.78"/>
+                <rect x="10" y="30" width="36" height="14" rx="7" fill="#3f9a55"/>
+                <text x="28" y="40" font-size="8.2" fill="#fff" font-weight="700" text-anchor="middle">2호선</text>
+                <text class="map-text" x="230" y="42" font-size="8.8" fill="#8e8578" text-anchor="middle">남부순환로</text>
 
-                <!-- 2. 신림선 관악산(서울대)역 (정문 서쪽) -->
-                <path d="M 0,204 L 116,204" stroke="#e5dfd3" stroke-width="8"/>
-                <path d="M 0,180 L 46,204" stroke="#6c8bc4" stroke-width="3" opacity="0.7"/>
-                <circle cx="46" cy="204" r="4.5" fill="#fff" stroke="#6c8bc4" stroke-width="2.2"/>
-                <text class="map-text" x="46" y="222" font-size="9.5" fill="#5b6f94" font-weight="700" text-anchor="middle">관악산역</text>
-                <text class="map-text" x="46" y="233" font-size="8.5" fill="#8492ab" text-anchor="middle">(신림선)</text>
+                <!-- 신림선 관악산(서울대)역 (정문 서쪽) -->
+                <path d="M 0,172 L 122,172" stroke="#e5dfd3" stroke-width="7.5"/>
+                <path d="M 0,152 L 48,172" stroke="#6c8bc4" stroke-width="2.8" opacity="0.72"/>
+                <circle cx="48" cy="172" r="4.2" fill="#fff" stroke="#6c8bc4" stroke-width="2"/>
+                <text class="map-text" x="48" y="189" font-size="9" fill="#5b6f94" font-weight="700" text-anchor="middle">관악산역</text>
+                <text class="map-text" x="48" y="200" font-size="8" fill="#8492ab" text-anchor="middle">(신림선)</text>
 
-                <!-- 3. 주요 진입 도로 (관악로 / 낙성대로 / 캠퍼스 외곽 순환도로) -->
-                <!-- 관악로 (서울대입구역 -> 관악구청 -> 서울대 정문) -->
-                <path d="M 142,56 L 142,162 C 142,182 132,196 124,206" stroke="#e5dfd3" stroke-width="9.5" fill="none" stroke-linecap="round"/>
-                <text class="map-text" x="155" y="130" font-size="9" fill="#8e8578">관악로</text>
-                <circle cx="128" cy="126" r="2.8" fill="#c7bdae"/>
-                <text class="map-text" x="120" y="129" font-size="9.5" fill="#7d7468" text-anchor="end">관악구청</text>
+                <!-- 관악로 (서울대입구역 -> 정문) -->
+                <path d="M 128,50 L 128,172" stroke="#e5dfd3" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="128" cy="112" r="2.6" fill="#c7bdae"/>
+                <text class="map-text" x="138" y="115" font-size="9" fill="#7d7468">관악구청</text>
 
-                <!-- 낙성대로 (낙성대역 -> 낙성대공원 -> 후문/호암교수회관) -->
-                <path d="M 332,56 L 332,166 C 332,202 346,225 344,262" stroke="#e5dfd3" stroke-width="8.5" fill="none" stroke-linecap="round"/>
-                <circle cx="348" cy="176" r="2.8" fill="#c7bdae"/>
-                <text class="map-text" x="355" y="179" font-size="9" fill="#7d7468">낙성대공원</text>
+                <!-- 낙성대로 (낙성대역 -> 낙성대공원 -> 후문) -->
+                <path d="M 324,50 L 324,212" stroke="#e5dfd3" stroke-width="8.5" stroke-linecap="round"/>
+                <circle cx="324" cy="136" r="2.6" fill="#c7bdae"/>
+                <text class="map-text" x="314" y="139" font-size="9" fill="#7d7468" text-anchor="end">낙성대공원</text>
 
-                <!-- 서울대학교 외곽 순환도로 (타원형 루프: 정문 -> 서쪽/동쪽 순환로 -> 남쪽 윗공대) -->
-                <!-- 서쪽 순환로 (경영대·법대·공대입구 방면) -->
-                <path d="M 124,206 C 95,244 88,325 112,388 C 128,425 162,438 206,438" stroke="#e5dfd3" stroke-width="9" fill="none" stroke-linecap="round"/>
-                <!-- 동쪽 순환로 (행정관·기숙사·후문 연결 방면) -->
-                <path d="M 124,206 C 178,200 282,214 334,258 C 358,295 346,385 304,424 C 282,438 242,440 206,438" stroke="#e5dfd3" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+                <!-- 캠퍼스 외곽 순환도로 -->
+                <path d="M 128,172 C 92,208 86,282 114,326 C 132,350 162,358 192,358" stroke="#e5dfd3" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+                <path d="M 128,172 C 180,168 278,178 324,212 C 344,254 336,314 304,344 C 286,356 264,358 246,358" stroke="#e5dfd3" stroke-width="8" fill="none" stroke-linecap="round"/>
 
-                <!-- 캠퍼스 주요 랜드마크 (정문 / 후문 / 301·302동) -->
-                <g transform="translate(124, 206)">
-                    <rect x="-25" y="-9" width="50" height="18" rx="4" fill="#fff" stroke="#cbbba3" stroke-width="1.2"/>
-                    <text x="0" y="3.5" font-size="9.5" fill="#3f3831" font-weight="700" text-anchor="middle">서울대 정문</text>
+                <!-- 정문 / 후문 라벨 -->
+                <g transform="translate(128, 172)">
+                    <rect x="-24" y="-8.5" width="48" height="17" rx="4" fill="#fff" stroke="#cbbba3" stroke-width="1.2"/>
+                    <text x="0" y="3.5" font-size="9" fill="#3f3831" font-weight="700" text-anchor="middle">서울대 정문</text>
                 </g>
-                <g transform="translate(340, 256)">
-                    <rect x="-26" y="-9" width="52" height="18" rx="4" fill="#fff" stroke="#cbbba3" stroke-width="1.2"/>
-                    <text x="0" y="3.5" font-size="9" fill="#3f3831" font-weight="700" text-anchor="middle">후문·호암관</text>
+                <g transform="translate(324, 212)">
+                    <rect x="-25" y="-8.5" width="50" height="17" rx="4" fill="#fff" stroke="#cbbba3" stroke-width="1.2"/>
+                    <text x="0" y="3.5" font-size="8.8" fill="#3f3831" font-weight="700" text-anchor="middle">후문·호암관</text>
                 </g>
 
-                <!-- 301·302동 (신공학관) 건물 표시 -->
-                <rect x="134" y="374" width="66" height="28" rx="4" fill="#e8e1d4" stroke="#d4c9b6" stroke-width="1"/>
-                <text x="167" y="387" font-size="9.5" fill="#4f4840" font-weight="700" text-anchor="middle">301·302동</text>
-                <text x="167" y="398" font-size="8.2" fill="#7c7367" text-anchor="middle">신공학관</text>
-
-                <!-- =================================================
-                     경로 1: 서울대입구역 3번 출구 (5511 · 5513)
-                     ================================================= -->
+                <!-- 경로 1: 서울대입구역 3번 출구 (5511 · 5513) -->
                 <g class="svg-route-group route-snu">
-                    <path d="M 139,56 L 139,162 C 139,182 130,195 121,206 C 92,244 85,325 109,388 C 125,425 160,438 202,438" stroke="var(--route-blue)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
-                    <circle cx="142" cy="56" r="5.5" fill="#fff" stroke="#3f9a55" stroke-width="2.8"/>
-                    <rect x="88" y="16" width="108" height="22" rx="11" fill="#2b2622"/>
-                    <text x="142" y="30.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">서울대입구역 3번출구</text>
-
-                    <g transform="translate(52, 78)">
-                        <rect x="0" y="0" width="76" height="30" rx="5" fill="var(--route-blue)"/>
-                        <text x="38" y="12.5" font-size="8.5" fill="#dce9f7" text-anchor="middle">지선버스</text>
-                        <text x="38" y="24.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">5511 · 5513</text>
+                    <path d="M 125,50 L 125,172 C 89,208 83,282 111,326 C 129,350 158,358 182,358" stroke="var(--route-blue)" stroke-width="2.6" stroke-dasharray="5 4" fill="none"/>
+                    <circle cx="128" cy="50" r="5.2" fill="#fff" stroke="#3f9a55" stroke-width="2.6"/>
+                    <rect x="74" y="13" width="108" height="21" rx="10.5" fill="#2b2622"/>
+                    <text x="128" y="27" font-size="10.2" fill="#fff" font-weight="700" text-anchor="middle">서울대입구역 3번출구</text>
+                    <g transform="translate(42, 74)">
+                        <rect x="0" y="0" width="74" height="28" rx="5" fill="var(--route-blue)"/>
+                        <text x="37" y="11.5" font-size="8" fill="#dce9f7" text-anchor="middle">지선버스</text>
+                        <text x="37" y="23" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">5511 · 5513</text>
                     </g>
                 </g>
 
-                <!-- =================================================
-                     경로 2: 낙성대역 4번 출구 (관악02-1)
-                     ================================================= -->
+                <!-- 경로 2: 낙성대역 4번 출구 (관악02-1) -->
                 <g class="svg-route-group route-nakseong">
-                    <path d="M 332,56 L 332,166 C 332,202 346,225 344,262 C 356,308 345,388 304,424 C 282,438 242,440 212,438" stroke="var(--route-green)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
-                    <circle cx="332" cy="56" r="5.5" fill="#fff" stroke="#3f9a55" stroke-width="2.8"/>
-                    <rect x="282" y="16" width="98" height="22" rx="11" fill="#2b2622"/>
-                    <text x="331" y="30.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">낙성대역 4번출구</text>
-
-                    <g transform="translate(338, 100)">
-                        <rect x="0" y="0" width="74" height="30" rx="5" fill="var(--route-green)"/>
-                        <text x="37" y="12.5" font-size="8.5" fill="#dcf2e4" text-anchor="middle">마을버스</text>
-                        <text x="37" y="24.5" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">관악02-1</text>
+                    <path d="M 324,50 L 324,212 C 344,254 336,314 304,344 C 288,355 270,358 256,358" stroke="var(--route-green)" stroke-width="2.6" stroke-dasharray="5 4" fill="none"/>
+                    <circle cx="324" cy="50" r="5.2" fill="#fff" stroke="#3f9a55" stroke-width="2.6"/>
+                    <rect x="276" y="13" width="96" height="21" rx="10.5" fill="#2b2622"/>
+                    <text x="324" y="27" font-size="10.2" fill="#fff" font-weight="700" text-anchor="middle">낙성대역 4번출구</text>
+                    <g transform="translate(334, 74)">
+                        <rect x="0" y="0" width="72" height="28" rx="5" fill="var(--route-green)"/>
+                        <text x="36" y="11.5" font-size="8" fill="#dcf2e4" text-anchor="middle">마을버스</text>
+                        <text x="36" y="23" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">관악02-1</text>
                     </g>
                 </g>
+
+                <!-- 경로 3: 자차 진입 (정문 -> 외곽 순환도로) -->
+                <g class="svg-route-group route-car">
+                    <path d="M 131,140 L 131,172 C 95,208 89,282 117,326 C 134,346 158,353 182,353" stroke="var(--route-car)" stroke-width="2.3" fill="none"/>
+                    <text class="map-text" x="80" y="272" font-size="8.8" fill="var(--route-car)" font-weight="700" text-anchor="end">외곽순환로</text>
+                    <text class="map-text" x="80" y="283" font-size="8.2" fill="var(--route-car)" text-anchor="end">윗공대 방면</text>
+                </g>
+
+                <!-- 상단 약도 내 윗공대 단지 하이라이트 (하나의 밀집 단지) -->
+                <rect x="166" y="334" width="108" height="40" rx="8" fill="#fff8ec" stroke="#ad8a56" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <text x="220" y="351" font-size="10" fill="#2b2622" font-weight="700" text-anchor="middle">윗공대 단지</text>
+                <text x="220" y="365" font-size="8.5" fill="#ad8a56" font-weight="600" text-anchor="middle">310동 · 301동 · 302동</text>
+                <circle cx="220" cy="334" r="4" fill="#c94f4f"/>
+
+                <!-- 확대 연결선 (윗공대 단지 -> 하단 상세 확대도) -->
+                <path d="M 176,374 L 30,404" stroke="#cbbba3" stroke-width="1.1" stroke-dasharray="3 3"/>
+                <path d="M 264,374 L 390,404" stroke="#cbbba3" stroke-width="1.1" stroke-dasharray="3 3"/>
 
                 <!-- =================================================
-                     경로 3: 자차 진입 및 주차장(P) 위치
+                     [하단] 윗공대 상세 확대도 (310동 · 301·302동 실제 인접 배치)
                      ================================================= -->
-                <g class="svg-route-group route-car">
-                    <path d="M 145,165 C 145,182 135,196 127,206 C 98,244 92,325 115,388 C 130,420 158,431 196,431" stroke="var(--route-car)" stroke-width="2.4" fill="none"/>
-                    <g transform="translate(148, 407)">
-                        <rect x="0" y="0" width="44" height="19" rx="4" fill="var(--route-car)"/>
-                        <text x="22" y="13" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">P 주차장</text>
-                    </g>
-                    <text class="map-text" x="80" y="318" font-size="9" fill="var(--route-car)" font-weight="700" text-anchor="end">외곽순환로</text>
-                    <text class="map-text" x="80" y="329" font-size="8.5" fill="var(--route-car)" text-anchor="end">윗공대 방면</text>
+                <rect x="16" y="404" width="388" height="160" rx="8" fill="#fffdf9" stroke="#d9c8ae" stroke-width="1.4"/>
+                
+                <!-- 확대도 타이틀 바 -->
+                <rect x="26" y="414" width="184" height="20" rx="4" fill="#f3ece0"/>
+                <text x="118" y="427.5" font-size="9.5" fill="#5e5449" font-weight="700" text-anchor="middle">윗공대 상세 배치 (모두 도보 1분 인접)</text>
+
+                <!-- 윗공대 단지 앞 순환도로 -->
+                <path d="M 18,454 L 402,454" stroke="#e9e2d5" stroke-width="12"/>
+                <path d="M 26,454 L 394,454" stroke="#cbbba3" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- 제2공학관 버스 정류장 (단지 바로 앞) -->
+                <g transform="translate(104, 454)">
+                    <circle cx="0" cy="0" r="5.2" fill="#fff" stroke="#2b2622" stroke-width="2.2"/>
+                    <rect x="10" y="-11" width="94" height="20" rx="4" fill="#2b2622"/>
+                    <text x="57" y="2.2" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">제2공학관 정류장</text>
                 </g>
 
-                <!-- 하차 정류장: 제2공학관 정류장 -->
-                <g transform="translate(206, 439)">
-                    <circle cx="0" cy="0" r="5" fill="#fff" stroke="#2b2622" stroke-width="2.2"/>
-                    <rect x="-46" y="9" width="92" height="21" rx="4" fill="#fff" stroke="#2b2622" stroke-width="1.2"/>
-                    <text x="0" y="23" font-size="9.5" fill="#2b2622" font-weight="700" text-anchor="middle">제2공학관 정류장</text>
-                    <text x="0" y="40" font-size="8.5" fill="#7c7367" text-anchor="middle">하차 후 도보 1분</text>
+                <!-- 301동 (제1공학관) — 302동·310동 바로 옆 -->
+                <g transform="translate(36, 480)">
+                    <rect x="0" y="0" width="96" height="54" rx="5" fill="#f2ede3" stroke="#d5cab8" stroke-width="1.2"/>
+                    <text x="48" y="23" font-size="10.5" fill="#3f3831" font-weight="700" text-anchor="middle">301동</text>
+                    <text x="48" y="38" font-size="8.8" fill="#7c7367" text-anchor="middle">제1공학관</text>
+                    <!-- 주차장 배지 -->
+                    <rect x="74" y="-8" width="18" height="16" rx="4" fill="var(--route-car)"/>
+                    <text x="83" y="3.5" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">P</text>
                 </g>
 
-                <!-- 최종 목적지: 310동 엔지니어하우스 (이라운지) -->
-                <g transform="translate(292, 412)">
-                    <rect x="-46" y="-12" width="92" height="34" rx="6" fill="#fff" stroke="#ad8a56" stroke-width="1.8"/>
-                    <text x="0" y="2" font-size="10.2" fill="#2b2622" font-weight="700" text-anchor="middle">310동 이라운지</text>
-                    <text x="0" y="15" font-size="8.2" fill="#ad8a56" font-weight="600" text-anchor="middle">엔지니어하우스 1층</text>
-                    <g transform="translate(0, -14)">
-                        <path d="M 0,0 C -8,-8 -13,-14 -13,-20 C -13,-27 -7,-33 0,-33 C 7,-33 13,-27 13,-20 C 13,-14 8,-8 0,0 Z" fill="#c94f4f"/>
-                        <circle cx="0" cy="-20" r="4.2" fill="#fff"/>
+                <!-- 302동 (제2공학관) — 301동과 310동 사이 바로 옆 -->
+                <g transform="translate(142, 480)">
+                    <rect x="0" y="0" width="96" height="54" rx="5" fill="#f2ede3" stroke="#d5cab8" stroke-width="1.2"/>
+                    <text x="48" y="23" font-size="10.5" fill="#3f3831" font-weight="700" text-anchor="middle">302동</text>
+                    <text x="48" y="38" font-size="8.8" fill="#7c7367" text-anchor="middle">제2공학관</text>
+                    <!-- 주차장 배지 -->
+                    <rect x="74" y="-8" width="18" height="16" rx="4" fill="var(--route-car)"/>
+                    <text x="83" y="3.5" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">P</text>
+                </g>
+
+                <!-- 310동 이라운지 (엔지니어하우스) — 301·302동 바로 옆 인접 -->
+                <g transform="translate(250, 476)">
+                    <rect x="0" y="0" width="134" height="58" rx="6" fill="#fff7e8" stroke="#ad8a56" stroke-width="1.8"/>
+                    <text x="67" y="25" font-size="11" fill="#2b2622" font-weight="700" text-anchor="middle">310동 이라운지</text>
+                    <text x="67" y="41" font-size="8.8" fill="#ad8a56" font-weight="600" text-anchor="middle">엔지니어하우스 1층</text>
+                    <!-- 주차장 배지 -->
+                    <rect x="110" y="-8" width="18" height="16" rx="4" fill="var(--route-car)"/>
+                    <text x="119" y="3.5" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">P</text>
+                    <!-- 예식장 위치 핀 -->
+                    <g transform="translate(67, -2)">
+                        <path d="M 0,0 C -7,-7 -11,-12 -11,-17 C -11,-23 -6,-28 0,-28 C 6,-28 11,-23 11,-17 C 11,-12 7,-7 0,0 Z" fill="#c94f4f"/>
+                        <circle cx="0" cy="-17" r="3.6" fill="#fff"/>
                     </g>
                 </g>
+
+                <!-- 302동 <-> 310동 인접 표시 화살표 -->
+                <path d="M 239,507 L 249,507" stroke="#ad8a56" stroke-width="1.4" stroke-dasharray="2 2"/>
+
+                <!-- 하단 주차 안내 한 줄 범례 -->
+                <text x="210" y="553" font-size="9.2" fill="#7c7367" text-anchor="middle">
+                    <tspan fill="#9c6b3b" font-weight="700">P</tspan> 310동 및 바로 옆 301·302동 주차장 모두 이용 가능 (도보 1분)
+                </text>
             </svg>
         </div>
 
@@ -1269,45 +1276,34 @@
             </div>
         </div>
 
-        <!-- 핵심만 간결하게 정리한 교통·주차 안내 -->
+        <!-- 핵심만 압축한 교통·주차 안내 -->
         <div class="transit-summary">
             <div class="transit-item">
                 <div class="transit-head">
                     <span class="transit-dot" style="background: var(--route-blue);"></span>
-                    2호선 서울대입구역 (3번 출구)
+                    지하철 · 버스
                 </div>
                 <p class="transit-body">
-                    <span class="bus-tag blue">5511</span> <span class="bus-tag blue">5513</span> 탑승 → <b>‘제2공학관’</b> 하차 (약 15~20분)<br>
-                    <span class="transit-note">하차 후 310동 엔지니어하우스 1층까지 도보 1분</span>
-                </p>
-            </div>
-
-            <div class="transit-item">
-                <div class="transit-head">
-                    <span class="transit-dot" style="background: var(--route-green);"></span>
-                    2호선 낙성대역 (4번 출구)
-                </div>
-                <p class="transit-body">
-                    <span class="bus-tag green">관악02-1</span> 탑승 → <b>‘제2공학관’</b> 하차 (약 15분)<br>
-                    <span class="transit-note">※ 일반 ‘관악02’ 버스는 공대까지 올라오지 않습니다.</span>
+                    <b>서울대입구역 3번 출구</b> · <span class="bus-tag blue">5511</span> <span class="bus-tag blue">5513</span> → <b>제2공학관</b> 하차 (약 15~20분)<br>
+                    <b>낙성대역 4번 출구</b> · <span class="bus-tag green">관악02-1</span> → <b>제2공학관</b> 하차 (약 15분)<br>
+                    <span style="font-size: 12px; color: #8c8070;">※ 제2공학관 정류장 하차 후 310동 엔지니어하우스 1층 도보 1분</span>
                 </p>
             </div>
 
             <div class="transit-item">
                 <div class="transit-head">
                     <span class="transit-dot" style="background: var(--route-car);"></span>
-                    자가용 · 주차 안내
+                    자가용 · 주차
                 </div>
                 <p class="transit-body">
                     내비게이션 <b>‘서울대학교 이라운지’</b> 또는 <b>‘서울대 310동’</b> 검색<br>
-                    <b>310동</b> 또는 <b>301·302동 주차장</b> 이용 (예식장 입구 무료 주차권 배부)
-                    <span class="transit-note">※ 주말 정문 진입 후 외곽 순환도로 따라 윗공대 방면으로 올라오세요.</span>
+                    <b>310동 · 301동 · 302동 주차장</b> 이용 (예식장 입구 무료 주차권 배부)
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- 6. R.S.V.P 섹션 (새 구글 폼 완벽 연동) -->
+    <!-- 6. R.S.V.P 섹션 (최신 구글 폼 완벽 연동) -->
     <section class="rsvp-sec fade-up">
         <div class="divider"></div>
         <div class="eng-title">R.S.V.P</div>
@@ -1409,47 +1405,101 @@
     let introTimers = [];
 
     // =========================================================
-    // 🎀 1. 영상 동일 시퀀스: 리본 풀림 & 봉투 오픈 물리 타임라인
+    // 🎀 1. G1-연속 베지어 물리 리본 풀림 & 양문형 봉투 오픈 엔진
     // =========================================================
+    const BEZIER_K = 0.55228475;
     function lerp(a, b, t) { return a + (b - a) * t; }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
     function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
 
-    function setInitialRibbonState() {
-        const cordL = document.getElementById('cordLeft');
-        const cordR = document.getElementById('cordRight');
-        const tailL = document.getElementById('tailLeft');
-        const tailR = document.getElementById('tailRight');
+    /**
+     * 왼쪽 끈을 단일 연속 G1-smooth 경로로 생성하고 오른쪽은 x=240 기준 정확히 대칭 렌더링
+     * - edgeX(-12, Vy) -> 직선 -> (ax, Vy) -> 부드러운 타원 아치 -> (Vx, Vy+Ry) -> 자연스러운 꼬리 -> (Tx, Ty)
+     */
+    function buildContinuousStringPaths(Vx, Vy, rawRx, rawRy, Tx, Ty) {
+        const edgeL = -12;
+        const ax = Math.max(edgeL, Vx - rawRx);
+        const effRx = Math.max(0, Vx - ax);
+        const effRy = Math.min(rawRy, Math.max(1, Ty - Vy));
+        const arcEndY = Vy + effRy;
+
+        // 아치 제어점 (수평 접선 -> 수직 접선 G1 연속 보장)
+        const c1x = ax + effRx * BEZIER_K;
+        const c1y = Vy;
+        const c2x = Vx;
+        const c2y = Vy + effRy * (1 - BEZIER_K);
+
+        // 꼬리 제어점 (시작 접선을 수직으로 맞춰 아치 끝단과 G1 연속 보장)
+        const tailSpan = Math.max(0, Ty - arcEndY);
+        const tc1x = Vx;
+        const tc1y = arcEndY + tailSpan * 0.42;
+        const tc2x = lerp(Vx, Tx, 0.55);
+        const tc2y = arcEndY + tailSpan * 0.78;
+
+        const dLeft = `M ${edgeL} ${Vy.toFixed(1)} ` +
+                      `L ${ax.toFixed(1)} ${Vy.toFixed(1)} ` +
+                      `C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${Vx.toFixed(1)} ${arcEndY.toFixed(1)} ` +
+                      `C ${tc1x.toFixed(1)} ${tc1y.toFixed(1)}, ${tc2x.toFixed(1)} ${tc2y.toFixed(1)}, ${Tx.toFixed(1)} ${Ty.toFixed(1)}`;
+
+        const m = (x) => (480 - x).toFixed(1);
+        const dRight = `M ${m(edgeL)} ${Vy.toFixed(1)} ` +
+                       `L ${m(ax)} ${Vy.toFixed(1)} ` +
+                       `C ${m(c1x)} ${c1y.toFixed(1)}, ${m(c2x)} ${c2y.toFixed(1)}, ${m(Vx)} ${arcEndY.toFixed(1)} ` +
+                       `C ${m(tc1x)} ${tc1y.toFixed(1)}, ${m(tc2x)} ${tc2y.toFixed(1)}, ${m(Tx)} ${Ty.toFixed(1)}`;
+
+        return { dLeft, dRight };
+    }
+
+    /**
+     * 중앙 리본 고리 렌더링 (scaleX, scaleY가 독립적으로 수축하여 실제 끈이 매듭 속으로 빨려 들어가는 느낌 구현)
+     */
+    function buildBowLoopPaths(scaleX, scaleY) {
+        const cx = 239.2, cy = 410;
+        const dx1 = -24 * scaleX, dy1 = -34 * scaleY;
+        const dx2 = -88 * scaleX, dy2 = -28 * scaleY;
+        const px  = -84 * scaleX, py  = -4 * scaleY;
+        const dx3 = -80 * scaleX, dy3 = 18 * scaleY;
+        const dx4 = -24 * scaleX, dy4 = 8 * scaleY;
+
+        const dL = `M ${cx} ${cy} ` +
+                   `C ${(cx + dx1).toFixed(1)} ${(cy + dy1).toFixed(1)}, ${(cx + dx2).toFixed(1)} ${(cy + dy2).toFixed(1)}, ${(cx + px).toFixed(1)} ${(cy + py).toFixed(1)} ` +
+                   `C ${(cx + dx3).toFixed(1)} ${(cy + dy3).toFixed(1)}, ${(cx + dx4).toFixed(1)} ${(cy + dy4).toFixed(1)}, ${cx} ${cy}`;
+
+        const rcx = 240.8;
+        const dR = `M ${rcx} ${cy} ` +
+                   `C ${(rcx - dx1).toFixed(1)} ${(cy + dy1).toFixed(1)}, ${(rcx - dx2).toFixed(1)} ${(cy + dy2).toFixed(1)}, ${(rcx - px).toFixed(1)} ${(cy + py).toFixed(1)} ` +
+                   `C ${(rcx - dx3).toFixed(1)} ${(cy + dy3).toFixed(1)}, ${(rcx - dx4).toFixed(1)} ${(cy + dy4).toFixed(1)}, ${rcx} ${cy}`;
+
+        return { dL, dR };
+    }
+
+    function resetIntroElements() {
+        const leftStr = document.getElementById('leftString');
+        const rightStr = document.getElementById('rightString');
         const loopL = document.getElementById('loopLeft');
         const loopR = document.getElementById('loopRight');
         const knot = document.getElementById('bowKnot');
         const doorL = document.getElementById('doorLeft');
         const doorR = document.getElementById('doorRight');
-        const seamGlow = document.getElementById('doorSeamGlow');
         const hint = document.getElementById('introHint');
 
-        cordL.setAttribute('d', 'M 0 420 Q 120 420 239 420 L 239 420');
-        cordR.setAttribute('d', 'M 480 420 Q 360 420 241 420 L 241 420');
-        cordL.style.opacity = '1';
-        cordR.style.opacity = '1';
+        const { dLeft, dRight } = buildContinuousStringPaths(238, 410, 3, 3, 214, 738);
+        leftStr.setAttribute('d', dLeft);
+        rightStr.setAttribute('d', dRight);
+        leftStr.style.opacity = '1';
+        rightStr.style.opacity = '1';
 
-        tailL.setAttribute('d', 'M 239 421 C 234 540, 218 680, 198 840');
-        tailR.setAttribute('d', 'M 241 421 C 246 540, 262 680, 282 840');
-        tailL.style.opacity = '1';
-        tailR.style.opacity = '1';
-
-        loopL.setAttribute('d', 'M 239 420 C 216 382, 162 384, 166 410 C 170 434, 216 426, 239 420');
-        loopR.setAttribute('d', 'M 241 420 C 264 382, 318 384, 314 410 C 310 434, 264 426, 241 420');
+        const { dL, dR } = buildBowLoopPaths(1, 1);
+        loopL.setAttribute('d', dL);
+        loopR.setAttribute('d', dR);
         loopL.style.opacity = '1';
         loopR.style.opacity = '1';
 
         knot.style.opacity = '1';
-        knot.setAttribute('transform', 'translate(0,0)');
-
         doorL.style.transform = 'translateX(0%)';
         doorR.style.transform = 'translateX(0%)';
-        seamGlow.style.opacity = '0';
-        hint.style.opacity = '0.8';
+        hint.style.opacity = '0.82';
 
         document.querySelectorAll('#inviteChars span').forEach(s => s.classList.remove('show'));
     }
@@ -1457,16 +1507,13 @@
     function playIntroSequence() {
         const stage = document.getElementById('introStage');
         const heroSection = document.getElementById('heroSection');
-        const cordL = document.getElementById('cordLeft');
-        const cordR = document.getElementById('cordRight');
-        const tailL = document.getElementById('tailLeft');
-        const tailR = document.getElementById('tailRight');
+        const leftStr = document.getElementById('leftString');
+        const rightStr = document.getElementById('rightString');
         const loopL = document.getElementById('loopLeft');
         const loopR = document.getElementById('loopRight');
         const knot = document.getElementById('bowKnot');
         const doorL = document.getElementById('doorLeft');
         const doorR = document.getElementById('doorRight');
-        const seamGlow = document.getElementById('doorSeamGlow');
         const hint = document.getElementById('introHint');
 
         if (introRaf) cancelAnimationFrame(introRaf);
@@ -1476,113 +1523,105 @@
         stage.style.display = 'flex';
         stage.classList.remove('dissolve-out');
         heroSection.classList.remove('hero-active');
-        setInitialRibbonState();
+        resetIntroElements();
 
         const startTime = performance.now();
-        let charsTriggered = false;
-        let dissolveTriggered = false;
+        let charsStarted = false;
+        let dissolveStarted = false;
+
+        // 타임라인(ms)
+        const T_UNTIE_START = 650;
+        const T_UNTIE_DUR   = 1550; // 650 -> 2200ms: 리본 고리 당겨져 풀림 & 꼬리 길어짐
+        const T_FALL_START  = 2200;
+        const T_FALL_DUR    = 2050; // 2200 -> 4250ms: 단일 끈이 )( 아치로 풀리며 낙하
+        const T_DOOR_START  = 2950;
+        const T_DOOR_DUR    = 1650; // 2950 -> 4600ms: 양문형 봉투 부드럽게 오픈
+        const T_CHARS_START = 3950; // '초 대 합 니 다' 순차 등장
+        const T_DISSOLVE    = 5850; // 메인 화보 전환
 
         function tick(now) {
             const elapsed = now - startTime;
 
-            // [Phase 1: 750ms ~ 2350ms] 양쪽 리본 고리가 중앙 매듭 안으로 실제로 당겨지며 풀림
-            if (elapsed >= 750 && elapsed <= 2450) {
-                const p1 = Math.min((elapsed - 750) / 1600, 1);
-                const e1 = easeInOutCubic(p1);
+            // [1단계] 리본 고리가 중앙 매듭으로 빨려 들어가며 꼬리가 길어짐
+            if (elapsed >= T_UNTIE_START && elapsed < T_FALL_START) {
+                const u = clamp((elapsed - T_UNTIE_START) / T_UNTIE_DUR, 0, 1);
+                const eu = easeInOutCubic(u);
 
-                // 고리 크기가 1 -> 0.04 로 매듭을 향해 쪼그라듦
-                const scale = Math.max(1 - e1, 0.02);
-                const lCx1 = lerp(239, 216, scale), lCy1 = lerp(420, 382, scale);
-                const lCx2 = lerp(239, 162, scale), lCy2 = lerp(420, 384, scale);
-                const lPx  = lerp(239, 166, scale), lPy  = lerp(420, 410, scale);
-                const lCx3 = lerp(239, 170, scale), lCy3 = lerp(420, 434, scale);
-                const lCx4 = lerp(239, 216, scale), lCy4 = lerp(420, 426, scale);
+                // 고리가 세로로 살짝 먼저 납작해지며 중앙으로 수축
+                const sx = Math.max(1 - eu, 0.01);
+                const sy = Math.max(1 - Math.pow(eu, 0.78), 0.01);
+                const { dL, dR } = buildBowLoopPaths(sx, sy);
+                loopL.setAttribute('d', dL);
+                loopR.setAttribute('d', dR);
 
-                const rCx1 = lerp(241, 264, scale), rCy1 = lerp(420, 382, scale);
-                const rCx2 = lerp(241, 318, scale), rCy2 = lerp(420, 384, scale);
-                const rPx  = lerp(241, 314, scale), rPy  = lerp(420, 410, scale);
-                const rCx3 = lerp(241, 310, scale), rCy3 = lerp(420, 434, scale);
-                const rCx4 = lerp(241, 264, scale), rCy4 = lerp(420, 426, scale);
+                // 고리에서 풀려나온 길이만큼 꼬리가 아래로 내려오며 중앙선에 정렬
+                const tx = lerp(214, 235, eu);
+                const ty = lerp(738, 848, eu);
+                const { dLeft, dRight } = buildContinuousStringPaths(238, 410, 3, 3, tx, ty);
+                leftStr.setAttribute('d', dLeft);
+                rightStr.setAttribute('d', dRight);
 
-                loopL.setAttribute('d', `M 239 420 C ${lCx1.toFixed(1)} ${lCy1.toFixed(1)}, ${lCx2.toFixed(1)} ${lCy2.toFixed(1)}, ${lPx.toFixed(1)} ${lPy.toFixed(1)} C ${lCx3.toFixed(1)} ${lCy3.toFixed(1)}, ${lCx4.toFixed(1)} ${lCy4.toFixed(1)}, 239 420`);
-                loopR.setAttribute('d', `M 241 420 C ${rCx1.toFixed(1)} ${rCy1.toFixed(1)}, ${rCx2.toFixed(1)} ${rCy2.toFixed(1)}, ${rPx.toFixed(1)} ${rPy.toFixed(1)} C ${rCx3.toFixed(1)} ${rCy3.toFixed(1)}, ${rCx4.toFixed(1)} ${rCy4.toFixed(1)}, 241 420`);
-
-                // 꼬리 끈이 당겨지며 중앙선 쪽으로 모임
-                const tailBotL = lerp(198, 232, e1);
-                const tailBotR = lerp(282, 248, e1);
-                const tailMidL = lerp(218, 236, e1);
-                const tailMidR = lerp(262, 244, e1);
-                tailL.setAttribute('d', `M 239 421 C 237 540, ${tailMidL.toFixed(1)} 680, ${tailBotL.toFixed(1)} 840`);
-                tailR.setAttribute('d', `M 241 421 C 243 540, ${tailMidR.toFixed(1)} 680, ${tailBotR.toFixed(1)} 840`);
-
-                if (p1 > 0.82) {
-                    const fadeKnot = 1 - (p1 - 0.82) / 0.18;
-                    knot.style.opacity = Math.max(fadeKnot, 0).toFixed(2);
-                    loopL.style.opacity = Math.max(fadeKnot, 0).toFixed(2);
-                    loopR.style.opacity = Math.max(fadeKnot, 0).toFixed(2);
+                if (u > 0.85) {
+                    const fade = clamp(1 - (u - 0.85) / 0.15, 0, 1);
+                    loopL.style.opacity = fade.toFixed(2);
+                    loopR.style.opacity = fade.toFixed(2);
+                    knot.style.opacity = fade.toFixed(2);
                 }
             }
 
-            // [Phase 2: 2400ms ~ 4200ms] 가로 끈이 중앙에서 )( 형태로 우아하게 흘러내리며 양쪽 봉투 문 오픈
-            if (elapsed >= 2400 && elapsed <= 4300) {
-                const p2 = Math.min((elapsed - 2400) / 1750, 1);
-                const e2 = easeInOutCubic(p2);
+            // [2단계] 매듭 해제 -> 단일 연속 끈이 직각에서 )( 아치로 풀어지며 양옆 아래로 낙하
+            if (elapsed >= T_FALL_START && elapsed <= T_FALL_START + T_FALL_DUR + 100) {
+                const f = clamp((elapsed - T_FALL_START) / T_FALL_DUR, 0, 1);
 
-                // 기존 정적 꼬리 숨기고, 가로+세로가 하나로 연결된 유려한 곡선 끈으로 전환
-                tailL.style.opacity = '0';
-                tailR.style.opacity = '0';
-                knot.style.opacity = '0';
                 loopL.style.opacity = '0';
+                loopR.style.opacity = '0';
+                knot.style.opacity = '0';
                 hint.style.opacity = '0';
 
-                // 좌측 끈: (0, yEdge)에서 부드럽게 휘어져 아래쪽 (xBot, 840)으로 흘러내림
-                const yEdge = lerp(420, 740, Math.pow(e2, 1.35));
-                const ctrlX_L = lerp(236, 48, e2);
-                const ctrlY = lerp(420, 620, e2);
-                const botX_L = lerp(233, -40, Math.pow(e2, 1.15));
+                // f=0일 때 1단계 끝값(Vx=238, Vy=410, Rx=3, Ry=3, Tx=235, Ty=848)과 100% 동일!
+                const Vx = 238 - 285 * Math.pow(f, 3.0);
+                const Vy = 410 + 455 * Math.pow(f, 2.05);
+                const rawRx = 3 + 460 * Math.pow(f, 1.45);
+                const rawRy = 3 + 520 * Math.pow(f, 1.35);
+                const Tx = Vx - lerp(3, 0, f);
+                const Ty = 848 + 20 * f;
 
-                const ctrlX_R = lerp(244, 432, e2);
-                const botX_R = lerp(247, 520, Math.pow(e2, 1.15));
+                const { dLeft, dRight } = buildContinuousStringPaths(Math.max(-12, Vx), Vy, rawRx, rawRy, Math.max(-12, Tx), Ty);
+                leftStr.setAttribute('d', dLeft);
+                rightStr.setAttribute('d', dRight);
 
-                cordL.setAttribute('d', `M -6 ${yEdge.toFixed(1)} Q ${ctrlX_L.toFixed(1)} ${ctrlY.toFixed(1)} ${botX_L.toFixed(1)} 846`);
-                cordR.setAttribute('d', `M 486 ${yEdge.toFixed(1)} Q ${ctrlX_R.toFixed(1)} ${ctrlY.toFixed(1)} ${botX_R.toFixed(1)} 846`);
-
-                if (p2 > 0.78) {
-                    const cordFade = 1 - (p2 - 0.78) / 0.22;
-                    cordL.style.opacity = Math.max(cordFade, 0).toFixed(2);
-                    cordR.style.opacity = Math.max(cordFade, 0).toFixed(2);
-                }
-
-                // 봉투 양쪽 문이 끈이 벌어지는 타이밍(p2 >= 0.22)에 맞춰 부드럽게 슬라이드 오픈
-                if (p2 >= 0.22) {
-                    const doorP = Math.min((p2 - 0.22) / 0.78, 1);
-                    const doorE = easeOutQuart(doorP);
-                    const shift = (doorE * 102).toFixed(2);
-                    doorL.style.transform = `translateX(-${shift}%)`;
-                    doorR.style.transform = `translateX(${shift}%)`;
-                    seamGlow.style.opacity = doorP < 0.5 ? (doorP * 2).toFixed(2) : ((1 - doorP) * 2).toFixed(2);
+                if (f > 0.88) {
+                    const strFade = clamp(1 - (f - 0.88) / 0.12, 0, 1);
+                    leftStr.style.opacity = strFade.toFixed(2);
+                    rightStr.style.opacity = strFade.toFixed(2);
                 }
             }
 
-            // [Phase 3: 3950ms] '초 대 합 니 다' 한 글자씩 순차 페이드인
-            if (elapsed >= 3950 && !charsTriggered) {
-                charsTriggered = true;
-                const chars = document.querySelectorAll('#inviteChars span');
-                chars.forEach((ch, idx) => {
-                    introTimers.push(setTimeout(() => {
-                        ch.classList.add('show');
-                    }, idx * 170));
+            // [3단계] 끈이 )( 아치를 이루며 벌어질 때 양쪽 봉투 날개가 부드럽게 열림
+            if (elapsed >= T_DOOR_START && elapsed <= T_DOOR_START + T_DOOR_DUR + 100) {
+                const dp = clamp((elapsed - T_DOOR_START) / T_DOOR_DUR, 0, 1);
+                const de = easeOutQuart(dp);
+                const shift = (de * 104).toFixed(2);
+                doorL.style.transform = `translateX(-${shift}%)`;
+                doorR.style.transform = `translateX(${shift}%)`;
+            }
+
+            // [4단계] '초 대 합 니 다' 한 글자씩 순차 등장
+            if (elapsed >= T_CHARS_START && !charsStarted) {
+                charsStarted = true;
+                document.querySelectorAll('#inviteChars span').forEach((ch, idx) => {
+                    introTimers.push(setTimeout(() => ch.classList.add('show'), idx * 155));
                 });
             }
 
-            // [Phase 4: 5800ms] 메인 웨딩 사진으로 부드럽게 디졸브 전환
-            if (elapsed >= 5800 && !dissolveTriggered) {
-                dissolveTriggered = true;
+            // [5단계] 메인 웨딩 사진으로 부드럽게 디졸브
+            if (elapsed >= T_DISSOLVE && !dissolveStarted) {
+                dissolveStarted = true;
                 stage.classList.add('dissolve-out');
                 heroSection.classList.add('hero-active');
                 introTimers.push(setTimeout(() => {
                     stage.style.display = 'none';
-                }, 1150));
+                }, 1100));
                 return;
             }
 
@@ -1599,9 +1638,7 @@
         introTimers.forEach(t => clearTimeout(t));
         stage.classList.add('dissolve-out');
         heroSection.classList.add('hero-active');
-        setTimeout(() => {
-            stage.style.display = 'none';
-        }, 700);
+        setTimeout(() => { stage.style.display = 'none'; }, 700);
     }
 
     function replayIntro() {
@@ -1610,7 +1647,7 @@
     }
 
     // =========================================================
-    // 🗺️ 인터랙티브 약도 경로 필터
+    // 🗺️ 약도 경로 필터
     // =========================================================
     function filterMapRoute(routeType, btnEl) {
         const mapBox = document.getElementById('campusMapBox');
@@ -1629,8 +1666,7 @@
     let currentSlideIdx = 0;
 
     function updateGallerySlider() {
-        const track = document.getElementById('galleryTrack');
-        track.style.transform = `translateX(-${currentSlideIdx * 100}%)`;
+        document.getElementById('galleryTrack').style.transform = `translateX(-${currentSlideIdx * 100}%)`;
         document.querySelectorAll('.gallery-thumb').forEach((thumb, idx) => {
             thumb.classList.toggle('active', idx === currentSlideIdx);
         });

@@ -148,7 +148,6 @@
             opacity: 0;
         }
 
-        /* 봉투 안쪽 종이 위에 인쇄된 것처럼 드러나는 main.jpg 카드 레이어 */
         .envelope-photo-card {
             position: absolute;
             z-index: 2;
@@ -169,7 +168,6 @@
             display: block;
         }
 
-        /* 영상 속 창가 그림자 & 코튼 종이 질감을 사진 위에 동기화 */
         .envelope-card-lighting {
             position: absolute;
             inset: 0;
@@ -180,7 +178,6 @@
             transition: opacity 0.85s ease;
         }
 
-        /* 본문으로 확장될 때 인쇄 그림자를 걷어내어 선명한 화보로 전환 */
         .video-intro-overlay.expanding-to-hero .envelope-card-lighting {
             opacity: 0;
         }
@@ -194,7 +191,6 @@
             transition: opacity 0.6s ease;
         }
 
-        /* 첫 프레임 대기 화면 UI */
         .intro-tap-ui {
             position: absolute;
             inset: 0;
@@ -590,6 +586,7 @@
            3. 모시는 글
            ========================================================= */
         .greeting-photo-card {
+            display: none;
             width: 82%;
             margin: 0 auto 46px;
             border-radius: 3px;
@@ -736,7 +733,7 @@
         }
 
         /* =========================================================
-           5. 가로 스와이프 웨딩 갤러리 & 라이트박스
+           5. 자동 인식 가로 스와이프 웨딩 갤러리 & 라이트박스
            ========================================================= */
         .gallery-slider-wrap {
             position: relative;
@@ -1161,7 +1158,7 @@
     <button type="button" class="intro-skip-btn" onclick="skipVideoIntro(event)">건너뛰기</button>
 </div>
 
-<!-- 배경음악 오디오 태그 -->
+<!-- 배경음악 오디오 태그 (bgm.mp3 파일 업로드 시 자동 연동) -->
 <audio id="bgmAudio" loop preload="auto">
     <source src="bgm.mp3" type="audio/mp3">
 </audio>
@@ -1229,8 +1226,8 @@
 
     <!-- 2. 모시는 글 -->
     <section class="greeting fade-up">
-        <div class="greeting-photo-card">
-            <img src="photo1.jpg" alt="웨딩 서브 화보" onerror="this.parentElement.style.display='none';">
+        <div class="greeting-photo-card" id="greetingPhotoCard">
+            <img id="greetingPhotoImg" src="" alt="웨딩 서브 화보">
         </div>
 
         <div class="eng-title foil-text">Invitation</div>
@@ -1293,8 +1290,8 @@
         </div>
     </section>
 
-    <!-- 4. 가로 스와이프 웨딩 갤러리 -->
-    <section class="gallery fade-up">
+    <!-- 4. 비연속 번호 자동 인식 가로 스와이프 웨딩 갤러리 -->
+    <section class="gallery fade-up" id="gallerySection">
         <div class="divider"></div>
         <div class="eng-title foil-text">Gallery</div>
         <h2 class="kor-sec-title letterpress">우리의 순간</h2>
@@ -1303,23 +1300,13 @@
             <button class="slider-arrow prev" onclick="moveGallerySlide(-1)" aria-label="이전 사진">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
-            <div class="gallery-track" id="galleryTrack">
-                <img src="photo1.jpg" class="gallery-slide" alt="웨딩사진 1" onclick="openLightbox(0)" onerror="this.style.opacity='0.4'">
-                <img src="photo2.jpg" class="gallery-slide" alt="웨딩사진 2" onclick="openLightbox(1)" onerror="this.style.opacity='0.4'">
-                <img src="photo3.jpg" class="gallery-slide" alt="웨딩사진 3" onclick="openLightbox(2)" onerror="this.style.opacity='0.4'">
-                <img src="photo4.jpg" class="gallery-slide" alt="웨딩사진 4" onclick="openLightbox(3)" onerror="this.style.opacity='0.4'">
-            </div>
+            <div class="gallery-track" id="galleryTrack"></div>
             <button class="slider-arrow next" onclick="moveGallerySlide(1)" aria-label="다음 사진">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
         </div>
 
-        <div class="gallery-thumbs">
-            <img src="photo1.jpg" class="gallery-thumb active" alt="썸네일 1" onclick="goToGallerySlide(0)">
-            <img src="photo2.jpg" class="gallery-thumb" alt="썸네일 2" onclick="goToGallerySlide(1)">
-            <img src="photo3.jpg" class="gallery-thumb" alt="썸네일 3" onclick="goToGallerySlide(2)">
-            <img src="photo4.jpg" class="gallery-thumb" alt="썸네일 4" onclick="goToGallerySlide(3)">
-        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
         <p style="font-family: 'Pretendard', sans-serif; font-size: 12px; color: var(--ink-muted); margin-top: 10px;">좌우로 넘기거나 사진을 누르면 크게 보실 수 있습니다</p>
     </section>
 
@@ -1483,12 +1470,15 @@
     // 접속 즉시 자동 재생을 원하시면 false를 true로 변경하세요.
     const AUTO_PLAY_INTRO = false;
 
-    // video_1.mp4 프레임 분석 기준 타이밍 (초)
-    const DOOR_OPEN_START = 3.10; // 봉투 양쪽 날개가 벌어지기 시작하는 시점
-    const DOOR_OPEN_END   = 4.85; // 봉투가 완전히 열리는 시점
-    const EXPAND_TRIGGER  = 6.05; // 열린 봉투 속 사진을 0.85초 보여준 뒤 본문으로 확장하는 시점
+    // 봉투 날개가 벌어지는 속도에 맞춘 사진 등장 타이밍 (초)
+    const DOOR_OPEN_START = 3.55; // 봉투 양쪽 날개가 충분히 벌어지기 시작하는 시점
+    const DOOR_OPEN_END   = 5.55; // 봉투 안쪽 사진이 100% 드러나는 시점
+    const EXPAND_TRIGGER  = 6.65; // 열린 봉투 속 사진을 보여준 뒤 본문으로 확장하는 시점
 
-    // video_1.mp4 내부 코튼 종이 카드의 정규화 좌표 (9:16 기준)
+    // 탐색할 최대 갤러리 사진 번호 (photo1.jpg ~ photo30.jpg, 중간 번호가 비어도 자동 정렬)
+    const MAX_GALLERY_PHOTOS = 30;
+
+    // 인트로 영상 내부 코튼 종이 카드의 정규화 좌표 (9:16 기준)
     const INNER_CARD_NORM = {
         left: 0.133,
         top: 0.215,
@@ -1559,18 +1549,15 @@
         isExpanding = true;
         if (syncRafId) cancelAnimationFrame(syncRafId);
 
-        // 사진이 100% 드러난 상태 보장
         cardEl.style.opacity = '1';
         cardEl.style.clipPath = 'inset(0% 0% 0% 0%)';
         cardEl.style.webkitClipPath = 'inset(0% 0% 0% 0%)';
 
-        // 현재 뷰포트 내 본문 메인 사진 영역 좌표 측정
         const overlayRect = overlayEl.getBoundingClientRect();
         const heroRect = heroWrap.getBoundingClientRect();
         const targetLeft = heroRect.left - overlayRect.left;
         const targetTop  = heroRect.top - overlayRect.top;
 
-        // 다음 프레임에 부드러운 FLIP 확장 시작
         requestAnimationFrame(() => {
             overlayEl.classList.add('expanding-to-hero');
             heroEl.classList.add('revealed');
@@ -1590,7 +1577,6 @@
             cardEl.style.borderRadius = '0px';
         });
 
-        // 확장이 완료되면 오버레이를 자연스럽게 해제
         setTimeout(() => {
             finishIntroImmediately();
         }, 1020);
@@ -1622,14 +1608,14 @@
 
         if (t >= DOOR_OPEN_START) {
             const p = Math.min((t - DOOR_OPEN_START) / (DOOR_OPEN_END - DOOR_OPEN_START), 1);
-            // 봉투 날개가 벌어지는 가속도에 맞춘 easeInOutQuad
-            const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            // 봉투 날개가 초반에 천천히 벌어지는 움직임에 맞춘 easeInOutCubic 곡선
+            const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
             const insetX = (50 * (1 - e)).toFixed(2);
             const clipVal = `inset(0% ${insetX}% 0% ${insetX}%)`;
 
             cardEl.style.clipPath = clipVal;
             cardEl.style.webkitClipPath = clipVal;
-            cardEl.style.opacity = Math.min(p * 4, 1).toFixed(2);
+            cardEl.style.opacity = Math.min(p * 1.6, 1).toFixed(2);
         }
 
         syncRafId = requestAnimationFrame(syncLoop);
@@ -1666,13 +1652,17 @@
         }
     }
 
+    // =========================================================
+    // 3. 배경음악 (bgm.mp3) 페이드인 & 토글 제어
+    // =========================================================
     let isPlaying = false;
     let bgmFadeTimer = null;
 
     function startBgmWithFadeIn() {
         const audio = document.getElementById('bgmAudio');
         const topBtn = document.getElementById('bgmBtn');
-        if (isPlaying || !audio.querySelector('source').getAttribute('src')) return;
+        const sourceEl = audio.querySelector('source');
+        if (isPlaying || !sourceEl || !sourceEl.getAttribute('src')) return;
 
         audio.volume = 0;
         audio.play().then(() => {
@@ -1687,7 +1677,7 @@
                 }
             }, 120);
         }).catch(() => {
-            // bgm.mp3 파일이 아직 업로드되지 않은 경우 조용히 무시
+            // bgm.mp3가 없거나 자동 재생이 제한된 경우 조용히 대기
         });
     }
 
@@ -1695,26 +1685,6 @@
         if (!introStarted) {
             startVideoPlayback();
             startBgmWithFadeIn();
-        }
-    }
-
-    function toggleBgm() {
-        const audio = document.getElementById('bgmAudio');
-        const topBtn = document.getElementById('bgmBtn');
-        if (bgmFadeTimer) clearInterval(bgmFadeTimer);
-
-        if (isPlaying) {
-            audio.pause();
-            topBtn.classList.remove('playing');
-            isPlaying = false;
-        } else {
-            audio.volume = 0.75;
-            audio.play().then(() => {
-                topBtn.classList.add('playing');
-                isPlaying = true;
-            }).catch(() => {
-                alert('저장소에 bgm.mp3 파일이 업로드되어 있는지 확인해 주세요.');
-            });
         }
     }
 
@@ -1743,6 +1713,26 @@
         }
     }
 
+    function toggleBgm() {
+        const audio = document.getElementById('bgmAudio');
+        const topBtn = document.getElementById('bgmBtn');
+        if (bgmFadeTimer) clearInterval(bgmFadeTimer);
+
+        if (isPlaying) {
+            audio.pause();
+            topBtn.classList.remove('playing');
+            isPlaying = false;
+        } else {
+            audio.volume = 0.75;
+            audio.play().then(() => {
+                topBtn.classList.add('playing');
+                isPlaying = true;
+            }).catch(() => {
+                alert('저장소에 bgm.mp3 파일이 업로드되어 있는지 확인해 주세요.');
+            });
+        }
+    }
+
     videoEl.addEventListener('loadedmetadata', positionInnerPhotoCard);
     window.addEventListener('resize', () => {
         if (!isExpanding && !introFinished) {
@@ -1751,19 +1741,85 @@
     });
 
     // =========================================================
-    // 3. 아코디언 계좌번호 토글
+    // 4. 아코디언 계좌번호 토글
     // =========================================================
     function toggleAccordion(id) {
         document.getElementById(id).classList.toggle('open');
     }
 
     // =========================================================
-    // 4. 가로 스와이프 갤러리 & 라이트박스
+    // 5. 비연속 번호 자동 인식 가로 스와이프 갤러리 & 라이트박스
     // =========================================================
-    const galleryImages = ['photo1.jpg', 'photo2.jpg', 'photo3.jpg', 'photo4.jpg'];
+    let galleryImages = [];
     let currentSlideIdx = 0;
 
+    function probeImage(src) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(src);
+            img.onerror = () => resolve(null);
+            img.src = src;
+        });
+    }
+
+    async function initAutoGallery() {
+        const probes = [];
+        for (let i = 1; i <= MAX_GALLERY_PHOTOS; i++) {
+            probes.push(probeImage(`photo${i}.jpg`).then((src) => (src ? { index: i, src } : null)));
+        }
+        const subProbe = probeImage('sub.jpg');
+
+        const [results, subSrc] = await Promise.all([Promise.all(probes), subProbe]);
+        galleryImages = results
+            .filter(Boolean)
+            .sort((a, b) => a.index - b.index)
+            .map((item) => item.src);
+
+        // 인사말 서브 화보 설정 (sub.jpg 우선, 없으면 첫 번째 갤러리 사진)
+        const greetingCard = document.getElementById('greetingPhotoCard');
+        const greetingImg = document.getElementById('greetingPhotoImg');
+        const chosenSub = subSrc || galleryImages[0];
+        if (chosenSub && greetingCard && greetingImg) {
+            greetingImg.src = chosenSub;
+            greetingCard.style.display = 'block';
+        }
+
+        const gallerySection = document.getElementById('gallerySection');
+        const track = document.getElementById('galleryTrack');
+        const thumbsWrap = document.getElementById('galleryThumbs');
+
+        if (galleryImages.length === 0) {
+            if (gallerySection) gallerySection.style.display = 'none';
+            return;
+        }
+
+        track.innerHTML = '';
+        thumbsWrap.innerHTML = '';
+
+        galleryImages.forEach((src, idx) => {
+            const slide = document.createElement('img');
+            slide.src = src;
+            slide.className = 'gallery-slide';
+            slide.alt = `웨딩사진 ${idx + 1}`;
+            slide.onclick = () => openLightbox(idx);
+            track.appendChild(slide);
+
+            const thumb = document.createElement('img');
+            thumb.src = src;
+            thumb.className = 'gallery-thumb' + (idx === 0 ? ' active' : '');
+            thumb.alt = `썸네일 ${idx + 1}`;
+            thumb.onclick = () => goToGallerySlide(idx);
+            thumbsWrap.appendChild(thumb);
+        });
+
+        if (galleryImages.length === 1) {
+            document.querySelectorAll('.slider-arrow').forEach((btn) => { btn.style.display = 'none'; });
+            thumbsWrap.style.display = 'none';
+        }
+    }
+
     function updateGallerySlider() {
+        if (galleryImages.length === 0) return;
         document.getElementById('galleryTrack').style.transform = `translateX(-${currentSlideIdx * 100}%)`;
         document.querySelectorAll('.gallery-thumb').forEach((thumb, idx) => {
             thumb.classList.toggle('active', idx === currentSlideIdx);
@@ -1771,11 +1827,13 @@
     }
 
     function moveGallerySlide(dir) {
+        if (galleryImages.length === 0) return;
         currentSlideIdx = (currentSlideIdx + dir + galleryImages.length) % galleryImages.length;
         updateGallerySlider();
     }
 
     function goToGallerySlide(idx) {
+        if (galleryImages.length === 0) return;
         currentSlideIdx = idx;
         updateGallerySlider();
     }
@@ -1791,6 +1849,7 @@
     })();
 
     function openLightbox(index) {
+        if (galleryImages.length === 0) return;
         currentSlideIdx = index;
         updateGallerySlider();
         document.getElementById('lightboxImg').src = galleryImages[currentSlideIdx];
@@ -1802,12 +1861,13 @@
     }
 
     function changeLightboxSlide(direction) {
+        if (galleryImages.length === 0) return;
         moveGallerySlide(direction);
         document.getElementById('lightboxImg').src = galleryImages[currentSlideIdx];
     }
 
     // =========================================================
-    // 5. 디데이 · 캘린더 · 편의 기능
+    // 6. 디데이 · 캘린더 · 편의 기능
     // =========================================================
     function calculateDday() {
         const weddingDate = new Date("2027-03-28T14:00:00").getTime();
@@ -1852,8 +1912,6 @@
         window.open(url, '_blank');
     }
 
-    
-
     function toggleMealBox(isAttending, boxId) {
         document.getElementById(boxId).style.display = isAttending ? 'block' : 'none';
     }
@@ -1869,9 +1927,11 @@
     window.onload = function() {
         calculateDday();
         initScrollAnimation();
+        initAutoGallery();
         positionInnerPhotoCard();
         if (AUTO_PLAY_INTRO) {
             startVideoPlayback();
+            startBgmWithFadeIn();
         }
     };
 </script>

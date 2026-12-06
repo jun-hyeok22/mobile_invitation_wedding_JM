@@ -1162,8 +1162,8 @@
 </div>
 
 <!-- 배경음악 오디오 태그 -->
-<audio id="bgmAudio" loop>
-    <source src="" type="audio/mp3">
+<audio id="bgmAudio" loop preload="auto">
+    <source src="bgm.mp3" type="audio/mp3">
 </audio>
 
 <!-- 우측 상단 미니멀 선형 플로팅 버튼 (BGM & 주소 복사) -->
@@ -1666,9 +1666,55 @@
         }
     }
 
+    let isPlaying = false;
+    let bgmFadeTimer = null;
+
+    function startBgmWithFadeIn() {
+        const audio = document.getElementById('bgmAudio');
+        const topBtn = document.getElementById('bgmBtn');
+        if (isPlaying || !audio.querySelector('source').getAttribute('src')) return;
+
+        audio.volume = 0;
+        audio.play().then(() => {
+            isPlaying = true;
+            topBtn.classList.add('playing');
+            if (bgmFadeTimer) clearInterval(bgmFadeTimer);
+            bgmFadeTimer = setInterval(() => {
+                if (audio.volume < 0.75) {
+                    audio.volume = Math.min(0.75, +(audio.volume + 0.05).toFixed(2));
+                } else {
+                    clearInterval(bgmFadeTimer);
+                }
+            }, 120);
+        }).catch(() => {
+            // bgm.mp3 파일이 아직 업로드되지 않은 경우 조용히 무시
+        });
+    }
+
     function handleIntroClick() {
         if (!introStarted) {
             startVideoPlayback();
+            startBgmWithFadeIn();
+        }
+    }
+
+    function toggleBgm() {
+        const audio = document.getElementById('bgmAudio');
+        const topBtn = document.getElementById('bgmBtn');
+        if (bgmFadeTimer) clearInterval(bgmFadeTimer);
+
+        if (isPlaying) {
+            audio.pause();
+            topBtn.classList.remove('playing');
+            isPlaying = false;
+        } else {
+            audio.volume = 0.75;
+            audio.play().then(() => {
+                topBtn.classList.add('playing');
+                isPlaying = true;
+            }).catch(() => {
+                alert('저장소에 bgm.mp3 파일이 업로드되어 있는지 확인해 주세요.');
+            });
         }
     }
 
@@ -1806,23 +1852,7 @@
         window.open(url, '_blank');
     }
 
-    let isPlaying = false;
-    function toggleBgm() {
-        const audio = document.getElementById('bgmAudio');
-        const topBtn = document.getElementById('bgmBtn');
-        if (isPlaying) {
-            audio.pause();
-            topBtn.classList.remove('playing');
-            isPlaying = false;
-        } else {
-            audio.play().then(() => {
-                topBtn.classList.add('playing');
-                isPlaying = true;
-            }).catch(() => {
-                alert('음악 파일 경로(audio 태그 내 src)를 확인해주세요.');
-            });
-        }
-    }
+    
 
     function toggleMealBox(isAttending, boxId) {
         document.getElementById(boxId).style.display = isAttending ? 'block' : 'none';

@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>장준혁 & 강민주 결혼합니다</title>
 
+    <!-- 카카오톡 / 문자 / SNS 공유 미리보기 (OpenGraph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.jun-joo-wedding.co.kr">
+    <meta property="og:title" content="장준혁 ♥ 강민주 결혼합니다">
+    <meta property="og:description" content="2027년 3월 28일 일요일 오후 2시 · 서울대학교 이라운지">
+    <meta property="og:image" content="https://www.jun-joo-wedding.co.kr/main.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="장준혁 ♥ 강민주 결혼합니다">
+    <meta name="twitter:description" content="2027년 3월 28일 일요일 오후 2시 · 서울대학교 이라운지">
+    <meta name="twitter:image" content="https://www.jun-joo-wedding.co.kr/main.jpg">
+
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +46,7 @@
             color: var(--ink);
             line-height: 1.9;
             letter-spacing: -0.02em;
+            word-break: keep-all;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -69,7 +81,8 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        .foil-text {
+        /* 모노그램 전용 은은한 금박 쉬머 */
+        .foil-shimmer {
             background: linear-gradient(
                 115deg,
                 #8f6e40 0%,
@@ -88,6 +101,14 @@
         @keyframes foilShimmer {
             0%, 100% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
+        }
+
+        /* 본문 소제목 전용 차분한 무광 샴페인 골드 */
+        .foil-static {
+            background: linear-gradient(135deg, #987747 0%, #bd9c68 50%, #8a6a3c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .letterpress {
@@ -164,7 +185,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center center;
+            object-position: center 22%;
             display: block;
         }
 
@@ -329,7 +350,7 @@
             letter-spacing: 0.36em;
             text-transform: uppercase;
             margin-bottom: 6px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .kor-sec-title {
@@ -350,7 +371,7 @@
         }
 
         /* =========================================================
-           미니멀 선형 아이콘 플로팅 버튼
+           우측 상단 미니멀 선형 플로팅 버튼 (BGM · 다시보기 · 링크복사)
            ========================================================= */
         .floating-btn-group {
             position: fixed;
@@ -412,30 +433,36 @@
             100% { height: 12px; }
         }
 
-        .replay-cover-btn {
+        /* =========================================================
+           토스트 알림 (브라우저 alert 대체)
+           ========================================================= */
+        .toast-notice {
             position: fixed;
-            bottom: 20px;
-            right: 18px;
-            z-index: 998;
-            background: rgba(252, 250, 246, 0.9);
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(18px);
+            z-index: 4000;
+            background: rgba(44, 39, 34, 0.92);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            color: var(--ink);
-            border: 1px solid var(--gold-line);
-            padding: 8px 14px;
+            color: #fcfaf6;
+            border: 1px solid rgba(169, 135, 84, 0.45);
+            padding: 11px 22px;
             border-radius: 999px;
             font-family: 'Pretendard', sans-serif;
-            font-size: 11.5px;
-            font-weight: 500;
-            letter-spacing: 0.02em;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(44, 39, 34, 0.08);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: transform 0.25s ease;
+            font-size: 13px;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            box-shadow: 0 10px 28px rgba(26, 22, 18, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .replay-cover-btn:hover { transform: translateY(-2px); }
+
+        .toast-notice.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
 
         /* =========================================================
            2. 메인 히어로 섹션
@@ -460,7 +487,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center center;
+            object-position: center 22%;
             display: block;
         }
 
@@ -482,11 +509,12 @@
             left: 0;
             right: 0;
             bottom: 0;
-            height: 36%;
+            height: 42%;
             background: linear-gradient(
                 to bottom,
                 rgba(249, 246, 240, 0) 0%,
-                rgba(249, 246, 240, 0.72) 58%,
+                rgba(249, 246, 240, 0.38) 38%,
+                rgba(249, 246, 240, 0.84) 72%,
                 rgba(249, 246, 240, 1) 100%
             );
             pointer-events: none;
@@ -583,7 +611,7 @@
         }
 
         /* =========================================================
-           3. 모시는 글
+           3. 모시는 글 & 3열 그리드 혼주 성함
            ========================================================= */
         .greeting-photo-card {
             display: none;
@@ -601,6 +629,7 @@
             width: 100%;
             aspect-ratio: 4 / 3;
             object-fit: cover;
+            object-position: center 22%;
             display: block;
         }
 
@@ -612,17 +641,39 @@
         }
 
         .parents-box {
-            padding: 26px 16px;
+            padding: 26px 12px;
             border-top: 1px solid var(--gold-border);
             border-bottom: 1px solid var(--gold-border);
             font-size: 15.5px;
-            line-height: 2.1;
+            line-height: 2.2;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .parents-box span {
+        .parents-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .parents-names {
+            text-align: right;
+            letter-spacing: 0.03em;
+        }
+
+        .parents-rel {
             font-size: 13px;
             color: var(--gold);
-            margin: 0 6px;
+            text-align: center;
+            min-width: 48px;
+        }
+
+        .child-name {
+            text-align: left;
+            font-weight: 700;
+            letter-spacing: 0.06em;
         }
 
         /* =========================================================
@@ -695,7 +746,9 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(169, 135, 84, 0.36);
+            outline: 1px solid rgba(169, 135, 84, 0.38);
+            outline-offset: 2.5px;
+            box-shadow: 0 4px 10px rgba(169, 135, 84, 0.32);
             font-weight: 600;
         }
 
@@ -733,7 +786,7 @@
         }
 
         /* =========================================================
-           5. 자동 인식 가로 스와이프 웨딩 갤러리 & 라이트박스
+           5. 비연속·대소문자 자동 인식 가로 스와이프 웨딩 갤러리
            ========================================================= */
         .gallery-slider-wrap {
             position: relative;
@@ -755,8 +808,26 @@
             min-width: 100%;
             aspect-ratio: 3 / 4;
             object-fit: cover;
+            object-position: center 22%;
             cursor: zoom-in;
             display: block;
+        }
+
+        .gallery-counter-pill {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            z-index: 5;
+            background: rgba(44, 39, 34, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fcfaf6;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12.5px;
+            letter-spacing: 0.14em;
+            padding: 3px 11px;
+            border-radius: 999px;
+            pointer-events: none;
         }
 
         .slider-arrow {
@@ -779,20 +850,29 @@
         .slider-arrow.prev { left: 10px; }
         .slider-arrow.next { right: 10px; }
 
+        /* 사진 장수가 늘어나도 1줄로 깔끔하게 유지되는 가로 스크롤 썸네일 바 */
         .gallery-thumbs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            display: flex;
             gap: 8px;
             margin-top: 12px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .gallery-thumbs::-webkit-scrollbar {
+            display: none;
         }
 
         .gallery-thumb {
-            width: 100%;
-            aspect-ratio: 1 / 1;
+            flex: 0 0 64px;
+            width: 64px;
+            height: 64px;
             object-fit: cover;
+            object-position: center 22%;
             border-radius: 3px;
             cursor: pointer;
-            opacity: 0.48;
+            opacity: 0.45;
             border: 1.5px solid transparent;
             transition: all 0.25s ease;
         }
@@ -814,11 +894,19 @@
             visibility: hidden;
             transition: all 0.3s ease;
             backdrop-filter: blur(5px);
+            touch-action: pan-y;
         }
         .lightbox.active { opacity: 1; visibility: visible; }
-        .lightbox img { max-width: 94%; max-height: 82vh; object-fit: contain; border-radius: 3px; }
+        .lightbox img { max-width: 94%; max-height: 82vh; object-fit: contain; border-radius: 3px; user-select: none; }
+        .lightbox-counter {
+            position: absolute; top: 22px; left: 22px;
+            color: rgba(252, 250, 246, 0.8);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            letter-spacing: 0.16em;
+        }
         .lightbox-close {
-            position: absolute; top: 16px; right: 18px; color: white;
+            position: absolute; top: 14px; right: 18px; color: white;
             font-size: 32px; background: none; border: none; cursor: pointer; padding: 8px;
         }
         .lightbox-prev, .lightbox-next {
@@ -831,7 +919,7 @@
         .lightbox-next { right: 12px; }
 
         /* =========================================================
-           6. 오시는 길 (실제 지도 + 심플 핵심 안내)
+           6. 오시는 길 (스크롤 간섭 방지 지도 + 심플 핵심 안내)
            ========================================================= */
         .venue-meta-top {
             margin-bottom: 22px;
@@ -868,6 +956,7 @@
         }
 
         .real-map-frame {
+            position: relative;
             width: 100%;
             height: 270px;
             border-radius: 6px;
@@ -883,6 +972,42 @@
             height: 100%;
             border: 0;
             filter: saturate(76%) sepia(10%) contrast(97%);
+            pointer-events: none;
+        }
+
+        .real-map-frame.unlocked iframe {
+            pointer-events: auto;
+        }
+
+        .map-touch-guard {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 12px;
+            background: linear-gradient(to top, rgba(44, 39, 34, 0.14) 0%, transparent 32%);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .real-map-frame.unlocked .map-touch-guard {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .map-guard-badge {
+            background: rgba(252, 250, 246, 0.9);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--gold-line);
+            color: var(--ink);
+            font-family: 'Pretendard', sans-serif;
+            font-size: 11.5px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(44, 39, 34, 0.08);
         }
 
         .nav-app-row {
@@ -953,6 +1078,13 @@
             border-radius: 4px;
             font-family: inherit;
             font-size: 14px;
+            color: var(--ink);
+            background: #fdfbf7;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .rsvp-row input:focus {
+            outline: none;
+            border-color: var(--gold);
             background: #fff;
         }
 
@@ -976,7 +1108,8 @@
             border-radius: 4px;
             font-family: inherit;
             font-size: 14px;
-            background: white;
+            color: var(--ink);
+            background: #fdfbf7;
         }
 
         .submit-btn {
@@ -1134,7 +1267,7 @@
 
     <!-- 봉투 안쪽 종이 위에 동기화되어 나타난 뒤 본문으로 확장되는 main.jpg 카드 -->
     <div class="envelope-photo-card" id="envelopePhotoCard">
-        <img src="main.jpg" alt="웨딩 메인 화보" onerror="this.parentElement.style.display='none';">
+        <img id="introCardImg" src="main.jpg" alt="웨딩 메인 화보" onerror="handleMainImgError(this, false)">
         <div class="envelope-card-lighting"></div>
     </div>
 
@@ -1145,7 +1278,7 @@
         <p class="intro-date-top">2027 . 03 . 28</p>
 
         <div class="intro-center-badge">
-            <div class="intro-monogram foil-text">J<span class="amp">&</span>M</div>
+            <div class="intro-monogram foil-shimmer">J<span class="amp">&</span>M</div>
             <p class="intro-names letterpress">장준혁 · 강민주</p>
         </div>
 
@@ -1163,31 +1296,33 @@
     <source src="bgm.mp3" type="audio/mp3">
 </audio>
 
-<!-- 우측 상단 미니멀 선형 플로팅 버튼 (BGM & 주소 복사) -->
+<!-- 우측 상단 미니멀 선형 플로팅 버튼 (BGM · 인트로 다시보기 · 주소 복사) -->
 <div class="floating-btn-group">
     <button class="float-btn" id="bgmBtn" onclick="toggleBgm()" aria-label="배경음악 재생 및 정지" title="배경음악">
         <div class="eq-bars">
             <span></span><span></span><span></span>
         </div>
     </button>
+    <button class="float-btn" onclick="replayIntro()" aria-label="인트로 다시보기" title="인트로 다시보기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+        </svg>
+    </button>
     <button class="float-btn" onclick="copyUrl()" aria-label="청첩장 주소 복사" title="주소 복사">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
         </svg>
     </button>
 </div>
 
-<!-- 우측 하단 인트로 다시보기 버튼 -->
-<button class="replay-cover-btn" onclick="replayIntro()">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-    </svg>
-    인트로 다시보기
-</button>
+<!-- 토스트 알림 -->
+<div class="toast-notice" id="toastNotice"></div>
 
 <!-- 사진 전체화면 확대(라이트박스) 모달 -->
 <div class="lightbox" id="lightbox">
+    <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
     <button class="lightbox-close" onclick="closeLightbox()" aria-label="닫기">×</button>
     <button class="lightbox-prev" onclick="changeLightboxSlide(-1)" aria-label="이전 사진">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -1199,16 +1334,16 @@
 </div>
 
 <!-- 구글 설문지 백그라운드 전송용 숨김 아이프레임 -->
-<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { alert('참석 의사가 성공적으로 전달되었습니다. 감사합니다.'); document.getElementById('rsvpForm').reset(); toggleMealBox(true, 'meal-box'); submitted=false; }"></iframe>
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { showToast('참석 의사가 성공적으로 전달되었습니다. 감사합니다.'); document.getElementById('rsvpForm').reset(); toggleMealBox(true, 'meal-box'); submitted=false; }"></iframe>
 
 <div class="container">
 
     <!-- 1. 메인 히어로 섹션 -->
     <section class="hero" id="heroSection">
         <div class="hero-photo-wrap" id="heroPhotoWrap">
-            <img src="main.jpg" alt="메인 웨딩 사진" class="main-img" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';">
+            <img id="heroMainImg" src="main.jpg" alt="메인 웨딩 사진" class="main-img" onerror="handleMainImgError(this, true)">
             <div class="hero-photo-fallback" id="heroFallback">
-                <span class="foil-text" style="font-family:'Cormorant Garamond',serif; font-size:18px; letter-spacing:0.24em; margin-bottom:6px;">JUNHYUK & MINJOO</span>
+                <span class="foil-static" style="font-family:'Cormorant Garamond',serif; font-size:18px; letter-spacing:0.24em; margin-bottom:6px;">JUNHYUK & MINJOO</span>
                 <span>메인 웨딩 사진 (main.jpg)을 업로드해 주세요</span>
             </div>
             <div class="hero-ivory-fade"></div>
@@ -1216,7 +1351,7 @@
         </div>
 
         <div class="hero-bottom-info">
-            <h1 class="hero-couple-names letterpress">장준혁 <span class="amp foil-text">&</span> 강민주</h1>
+            <h1 class="hero-couple-names letterpress">장준혁 <span class="amp foil-static">&</span> 강민주</h1>
             <p class="hero-meta">
                 2027년 3월 28일 일요일 오후 2시<br>
                 <span class="hero-venue">서울대학교 이라운지</span>
@@ -1230,7 +1365,7 @@
             <img id="greetingPhotoImg" src="" alt="웨딩 서브 화보">
         </div>
 
-        <div class="eng-title foil-text">Invitation</div>
+        <div class="eng-title foil-static">Invitation</div>
         <h2 class="kor-sec-title letterpress">모시는 글</h2>
 
         <div class="greeting-text">
@@ -1243,19 +1378,27 @@
         </div>
 
         <div class="parents-box">
-            장성웅 · 김선향 <span>의 차남</span> <strong>준혁</strong><br>
-            강승원 · 이금순 <span>의 차녀</span> <strong>민주</strong>
+            <div class="parents-row">
+                <span class="parents-names">장성웅 · 김선향</span>
+                <span class="parents-rel">의 차남</span>
+                <span class="child-name">준혁</span>
+            </div>
+            <div class="parents-row">
+                <span class="parents-names">강승원 · 이금순</span>
+                <span class="parents-rel">의 차녀</span>
+                <span class="child-name">민주</span>
+            </div>
         </div>
     </section>
 
     <!-- 3. 디데이 & 달력 섹션 -->
     <section class="d-day-section fade-up">
-        <div class="eng-title foil-text">Wedding Day</div>
+        <div class="eng-title foil-static">Wedding Day</div>
         <h2 class="kor-sec-title letterpress" style="margin-bottom: 14px;">예식 안내</h2>
         <div id="d-day-text">준혁, 민주의 결혼식이 <strong>00일</strong> 남았습니다.</div>
 
         <div class="calendar-wrap">
-            <div class="calendar-month foil-text">2027. 03</div>
+            <div class="calendar-month foil-static">2027. 03</div>
             <table class="calendar-table">
                 <thead>
                     <tr>
@@ -1290,10 +1433,10 @@
         </div>
     </section>
 
-    <!-- 4. 비연속 번호 자동 인식 가로 스와이프 웨딩 갤러리 -->
+    <!-- 4. 대소문자·비연속 번호 자동 인식 가로 스와이프 웨딩 갤러리 -->
     <section class="gallery fade-up" id="gallerySection">
         <div class="divider"></div>
-        <div class="eng-title foil-text">Gallery</div>
+        <div class="eng-title foil-static">Gallery</div>
         <h2 class="kor-sec-title letterpress">우리의 순간</h2>
 
         <div class="gallery-slider-wrap" id="gallerySlider">
@@ -1304,33 +1447,37 @@
             <button class="slider-arrow next" onclick="moveGallerySlide(1)" aria-label="다음 사진">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
+            <span class="gallery-counter-pill" id="galleryCounter">1 / 1</span>
         </div>
 
         <div class="gallery-thumbs" id="galleryThumbs"></div>
         <p style="font-family: 'Pretendard', sans-serif; font-size: 12px; color: var(--ink-muted); margin-top: 10px;">좌우로 넘기거나 사진을 누르면 크게 보실 수 있습니다</p>
     </section>
 
-    <!-- 5. 오시는 길 (실제 지도 + 심플 핵심 안내) -->
+    <!-- 5. 오시는 길 (스크롤 간섭 방지 지도 + 심플 핵심 안내) -->
     <section class="location fade-up">
         <div class="divider"></div>
-        <div class="eng-title foil-text">Location</div>
+        <div class="eng-title foil-static">Location</div>
         <h2 class="kor-sec-title letterpress" style="margin-bottom: 18px;">오시는 길</h2>
 
         <div class="venue-meta-top">
             <p class="venue-name">서울대학교 이라운지 (310동 엔지니어하우스 1층)</p>
             <div class="venue-address-line">
                 <span>서울 관악구 관악로 1 서울대학교 310동</span>
-                <button class="copy-chip" onclick="copyToClipboard('서울 관악구 관악로 1 서울대학교 310동', '주소')">복사</button>
+                <button class="copy-chip" onclick="copyToClipboard('서울 관악구 관악로 1 서울대학교 310동', '주소가')">복사</button>
             </div>
         </div>
 
-        <div class="real-map-frame">
+        <div class="real-map-frame" id="realMapFrame" onclick="unlockMapInteraction()">
             <iframe
                 title="서울대학교 이라운지 위치 지도"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90+%EC%9D%B4%EB%9D%BC%EC%9A%B4%EC%A7%80&t=&z=16&ie=UTF8&iwloc=&output=embed">
             </iframe>
+            <div class="map-touch-guard">
+                <span class="map-guard-badge">지도를 터치하면 이동·확대할 수 있습니다</span>
+            </div>
         </div>
 
         <div class="nav-app-row">
@@ -1362,7 +1509,7 @@
     <!-- 6. R.S.V.P 섹션 (최신 구글 폼 연동) -->
     <section class="rsvp-sec fade-up">
         <div class="divider"></div>
-        <div class="eng-title foil-text">R.S.V.P</div>
+        <div class="eng-title foil-static">R.S.V.P</div>
         <h2 class="kor-sec-title letterpress" style="margin-bottom: 12px;">참석 의사 전달</h2>
         <p style="font-size: 14px; color: var(--ink-soft); margin-bottom: 28px;">소중한 분들을 정성껏 모실 수 있도록<br>참석 여부를 미리 알려주시면 감사하겠습니다.</p>
 
@@ -1407,7 +1554,7 @@
     <!-- 7. 마음 전하실 곳 (단정한 아코디언) -->
     <section class="account fade-up">
         <div class="divider"></div>
-        <div class="eng-title foil-text">Guestbook & Gift</div>
+        <div class="eng-title foil-static">Guestbook & Gift</div>
         <h2 class="kor-sec-title letterpress" style="margin-bottom: 16px;">마음 전하실 곳</h2>
         <div style="font-size: 14px; color: var(--ink-soft); margin-bottom: 30px; line-height: 2;">
             참석이 어려우신 분들 중<br>
@@ -1424,15 +1571,15 @@
             <div class="account-acc-body">
                 <div class="account-item">
                     <div class="account-info"><p><span>신랑 장준혁</span><br>국민은행 123456-00-123456</p></div>
-                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('12345600123456', '국민은행 계좌번호')">복사</button>
+                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('12345600123456', '국민은행 계좌번호가')">복사</button>
                 </div>
                 <div class="account-item">
                     <div class="account-info"><p><span>아버지 장성웅</span><br>신한은행 111-222-333333</p></div>
-                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('111222333333', '신한은행 계좌번호')">복사</button>
+                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('111222333333', '신한은행 계좌번호가')">복사</button>
                 </div>
                 <div class="account-item">
                     <div class="account-info"><p><span>어머니 김선향</span><br>우리은행 1002-333-444444</p></div>
-                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('1002333444444', '우리은행 계좌번호')">복사</button>
+                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('1002333444444', '우리은행 계좌번호가')">복사</button>
                 </div>
             </div>
         </div>
@@ -1445,22 +1592,22 @@
             <div class="account-acc-body">
                 <div class="account-item">
                     <div class="account-info"><p><span>신부 강민주</span><br>신한은행 110-123-456789</p></div>
-                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('110123456789', '신한은행 계좌번호')">복사</button>
+                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('110123456789', '신한은행 계좌번호가')">복사</button>
                 </div>
                 <div class="account-item">
                     <div class="account-info"><p><span>아버지 강승원</span><br>농협은행 352-1234-5678-90</p></div>
-                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('3521234567890', '농협은행 계좌번호')">복사</button>
+                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('3521234567890', '농협은행 계좌번호가')">복사</button>
                 </div>
                 <div class="account-item">
                     <div class="account-info"><p><span>어머니 이금순</span><br>하나은행 123-987654-32100</p></div>
-                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('12398765432100', '하나은행 계좌번호')">복사</button>
+                    <button type="button" class="copy-acc-btn" onclick="copyToClipboard('12398765432100', '하나은행 계좌번호가')">복사</button>
                 </div>
             </div>
         </div>
     </section>
 
     <div class="footer">
-        <div class="footer-monogram foil-text">J & M</div>
+        <div class="footer-monogram foil-shimmer">J & M</div>
         <p class="footer-copy">© 2027 JUNHYUK & MINJOO. ALL RIGHTS RESERVED.</p>
     </div>
 
@@ -1471,12 +1618,12 @@
     const AUTO_PLAY_INTRO = false;
 
     // 봉투 날개가 벌어지는 속도에 맞춘 사진 등장 타이밍 (초)
-    const DOOR_OPEN_START = 3.55; // 봉투 양쪽 날개가 충분히 벌어지기 시작하는 시점
-    const DOOR_OPEN_END   = 5.55; // 봉투 안쪽 사진이 100% 드러나는 시점
-    const EXPAND_TRIGGER  = 6.65; // 열린 봉투 속 사진을 보여준 뒤 본문으로 확장하는 시점
+    const DOOR_OPEN_START = 3.55;
+    const DOOR_OPEN_END   = 5.55;
+    const EXPAND_TRIGGER  = 6.65;
 
-    // 탐색할 최대 갤러리 사진 번호 (photo1.jpg ~ photo30.jpg, 중간 번호가 비어도 자동 정렬)
-    const MAX_GALLERY_PHOTOS = 30;
+    // 탐색할 최대 갤러리 사진 번호 (photo1 ~ photo20, .jpg 및 .JPG 자동 인식)
+    const MAX_GALLERY_PHOTOS = 20;
 
     // 인트로 영상 내부 코튼 종이 카드의 정규화 좌표 (9:16 기준)
     const INNER_CARD_NORM = {
@@ -1492,12 +1639,43 @@
     let isExpanding = false;
     let introFinished = false;
     let syncRafId = null;
+    let videoWatchdogTimer = null;
+    let toastTimer = null;
 
     const overlayEl = document.getElementById('videoIntroOverlay');
     const videoEl   = document.getElementById('introVideo');
     const cardEl    = document.getElementById('envelopePhotoCard');
     const heroEl    = document.getElementById('heroSection');
     const heroWrap  = document.getElementById('heroPhotoWrap');
+
+    // =========================================================
+    // 0. 토스트 알림 & 메인 이미지 대소문자(.JPG) 자동 복구
+    // =========================================================
+    function showToast(msg) {
+        const toast = document.getElementById('toastNotice');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2600);
+    }
+
+    function handleMainImgError(imgEl, isHero) {
+        if (!imgEl.dataset.triedUpper) {
+            imgEl.dataset.triedUpper = '1';
+            imgEl.src = 'main.JPG';
+            return;
+        }
+        if (isHero) {
+            imgEl.style.display = 'none';
+            const fb = document.getElementById('heroFallback');
+            if (fb) fb.style.display = 'flex';
+        } else {
+            imgEl.parentElement.style.display = 'none';
+        }
+    }
 
     // =========================================================
     // 1. object-fit: cover 비디오 실제 렌더링 좌표 계산 및 카드 정렬
@@ -1586,6 +1764,7 @@
         if (introFinished) return;
         introFinished = true;
         if (syncRafId) cancelAnimationFrame(syncRafId);
+        if (videoWatchdogTimer) clearTimeout(videoWatchdogTimer);
 
         overlayEl.classList.add('overlay-hidden');
         document.body.classList.remove('intro-locked');
@@ -1608,7 +1787,6 @@
 
         if (t >= DOOR_OPEN_START) {
             const p = Math.min((t - DOOR_OPEN_START) / (DOOR_OPEN_END - DOOR_OPEN_START), 1);
-            // 봉투 날개가 초반에 천천히 벌어지는 움직임에 맞춘 easeInOutCubic 곡선
             const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
             const insetX = (50 * (1 - e)).toFixed(2);
             const clipVal = `inset(0% ${insetX}% 0% ${insetX}%)`;
@@ -1639,6 +1817,14 @@
 
         positionInnerPhotoCard();
         overlayEl.classList.add('is-playing');
+
+        // iOS 저전력 모드나 인앱 브라우저에서 재생이 멈춰 있을 경우 1.5초 후 자동 본문 전환
+        if (videoWatchdogTimer) clearTimeout(videoWatchdogTimer);
+        videoWatchdogTimer = setTimeout(() => {
+            if (!introFinished && (videoEl.paused || videoEl.currentTime <= 0.06)) {
+                finishIntroImmediately();
+            }
+        }, 1500);
 
         const playPromise = videoEl.play();
         if (playPromise !== undefined) {
@@ -1676,9 +1862,7 @@
                     clearInterval(bgmFadeTimer);
                 }
             }, 120);
-        }).catch(() => {
-            // bgm.mp3가 없거나 자동 재생이 제한된 경우 조용히 대기
-        });
+        }).catch(() => {});
     }
 
     function handleIntroClick() {
@@ -1696,6 +1880,7 @@
     function replayIntro() {
         window.scrollTo({ top: 0, behavior: 'instant' });
         if (syncRafId) cancelAnimationFrame(syncRafId);
+        if (videoWatchdogTimer) clearTimeout(videoWatchdogTimer);
 
         introStarted = false;
         isExpanding = false;
@@ -1722,13 +1907,15 @@
             audio.pause();
             topBtn.classList.remove('playing');
             isPlaying = false;
+            showToast('배경음악이 일시정지되었습니다');
         } else {
             audio.volume = 0.75;
             audio.play().then(() => {
                 topBtn.classList.add('playing');
                 isPlaying = true;
+                showToast('배경음악이 재생됩니다');
             }).catch(() => {
-                alert('저장소에 bgm.mp3 파일이 업로드되어 있는지 확인해 주세요.');
+                showToast('저장소에 bgm.mp3 파일을 업로드해 주세요');
             });
         }
     }
@@ -1741,14 +1928,18 @@
     });
 
     // =========================================================
-    // 4. 아코디언 계좌번호 토글
+    // 4. 아코디언 계좌번호 & 지도 스크롤 잠금 해제
     // =========================================================
     function toggleAccordion(id) {
         document.getElementById(id).classList.toggle('open');
     }
 
+    function unlockMapInteraction() {
+        document.getElementById('realMapFrame').classList.add('unlocked');
+    }
+
     // =========================================================
-    // 5. 비연속 번호 자동 인식 가로 스와이프 갤러리 & 라이트박스
+    // 5. 대소문자(.jpg/.JPG)·비연속 번호 자동 인식 갤러리 & 라이트박스
     // =========================================================
     let galleryImages = [];
     let currentSlideIdx = 0;
@@ -1762,12 +1953,19 @@
         });
     }
 
+    function probeAnyCase(baseName) {
+        return Promise.all([
+            probeImage(`${baseName}.jpg`),
+            probeImage(`${baseName}.JPG`)
+        ]).then(([lower, upper]) => lower || upper);
+    }
+
     async function initAutoGallery() {
         const probes = [];
         for (let i = 1; i <= MAX_GALLERY_PHOTOS; i++) {
-            probes.push(probeImage(`photo${i}.jpg`).then((src) => (src ? { index: i, src } : null)));
+            probes.push(probeAnyCase(`photo${i}`).then((src) => (src ? { index: i, src } : null)));
         }
-        const subProbe = probeImage('sub.jpg');
+        const subProbe = probeAnyCase('sub');
 
         const [results, subSrc] = await Promise.all([Promise.all(probes), subProbe]);
         galleryImages = results
@@ -1775,7 +1973,7 @@
             .sort((a, b) => a.index - b.index)
             .map((item) => item.src);
 
-        // 인사말 서브 화보 설정 (sub.jpg 우선, 없으면 첫 번째 갤러리 사진)
+        // 인사말 서브 화보 설정 (sub.jpg/.JPG 우선, 없으면 첫 번째 갤러리 사진)
         const greetingCard = document.getElementById('greetingPhotoCard');
         const greetingImg = document.getElementById('greetingPhotoImg');
         const chosenSub = subSrc || galleryImages[0];
@@ -1812,18 +2010,34 @@
             thumbsWrap.appendChild(thumb);
         });
 
+        updateGalleryCounter();
+
         if (galleryImages.length === 1) {
             document.querySelectorAll('.slider-arrow').forEach((btn) => { btn.style.display = 'none'; });
             thumbsWrap.style.display = 'none';
         }
     }
 
+    function updateGalleryCounter() {
+        const counterText = `${currentSlideIdx + 1} / ${galleryImages.length}`;
+        const pill = document.getElementById('galleryCounter');
+        const lbCounter = document.getElementById('lightboxCounter');
+        if (pill) pill.textContent = counterText;
+        if (lbCounter) lbCounter.textContent = counterText;
+    }
+
     function updateGallerySlider() {
         if (galleryImages.length === 0) return;
         document.getElementById('galleryTrack').style.transform = `translateX(-${currentSlideIdx * 100}%)`;
-        document.querySelectorAll('.gallery-thumb').forEach((thumb, idx) => {
-            thumb.classList.toggle('active', idx === currentSlideIdx);
+        const thumbs = document.querySelectorAll('.gallery-thumb');
+        thumbs.forEach((thumb, idx) => {
+            const isActive = idx === currentSlideIdx;
+            thumb.classList.toggle('active', isActive);
+            if (isActive) {
+                thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
         });
+        updateGalleryCounter();
     }
 
     function moveGallerySlide(dir) {
@@ -1838,15 +2052,19 @@
         updateGallerySlider();
     }
 
-    (function initGallerySwipe() {
-        const slider = document.getElementById('gallerySlider');
+    function attachHorizontalSwipe(elementId, onSwipe) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
         let startX = 0;
-        slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-        slider.addEventListener('touchend', (e) => {
+        el.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        el.addEventListener('touchend', (e) => {
             const diff = startX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 40) moveGallerySlide(diff > 0 ? 1 : -1);
+            if (Math.abs(diff) > 40) onSwipe(diff > 0 ? 1 : -1);
         }, { passive: true });
-    })();
+    }
+
+    attachHorizontalSwipe('gallerySlider', (dir) => moveGallerySlide(dir));
+    attachHorizontalSwipe('lightbox', (dir) => changeLightboxSlide(dir));
 
     function openLightbox(index) {
         if (galleryImages.length === 0) return;
@@ -1881,8 +2099,8 @@
 
     function copyToClipboard(text, label) {
         navigator.clipboard.writeText(text).then(() => {
-            alert(label + '(' + text + ')가 복사되었습니다.');
-        }).catch(() => alert('복사에 실패했습니다. 직접 선택하여 복사해주세요.'));
+            showToast(`${label} 복사되었습니다`);
+        }).catch(() => showToast('복사에 실패했습니다. 직접 선택하여 복사해주세요'));
     }
 
     function initScrollAnimation() {
@@ -1898,7 +2116,7 @@
         const title = "장준혁 ♥ 강민주 결혼식";
         const location = "서울 관악구 관악로 1 (서울대학교 이라운지 310동)";
         const beginTime = new Date("2027-03-28T14:00:00+09:00").getTime();
-        const endTime = new Date("2027-03-28T16:00:00+09:00").getTime();
+        const endTime = new Date("2027-03-28T16:00:00+09:00+09:00".slice(0, 25)).getTime();
         window.location.href = 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;S.title=' + encodeURIComponent(title) + ';S.eventLocation=' + encodeURIComponent(location) + ';l.beginTime=' + beginTime + ';l.endTime=' + endTime + ';end;';
     }
 
@@ -1918,9 +2136,9 @@
 
     function copyUrl() {
         navigator.clipboard.writeText(window.location.href).then(() => {
-            alert('청첩장 주소가 복사되었습니다.');
+            showToast('청첩장 주소가 복사되었습니다');
         }).catch(() => {
-            alert('주소 복사에 실패했습니다. 직접 복사해주세요.');
+            showToast('주소 복사에 실패했습니다. 직접 복사해주세요');
         });
     }
 
